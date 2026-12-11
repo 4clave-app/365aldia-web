@@ -1,0 +1,219 @@
+{
+  "formato": 1,
+  "generado": "2026-12-11",
+  "base": "https://365aldia.com/ayuda/app/",
+  "capitulos": [
+    {
+      "n": 1,
+      "id": "c-activa",
+      "titulo": {
+        "es": "Activa la app",
+        "it": "Attiva l'app",
+        "en": "Get started"
+      }
+    },
+    {
+      "n": 2,
+      "id": "c-vencimientos",
+      "titulo": {
+        "es": "Tus vencimientos",
+        "it": "Le tue scadenze",
+        "en": "Your due dates"
+      }
+    },
+    {
+      "n": 4,
+      "id": "c-equipo",
+      "titulo": {
+        "es": "Tu equipo",
+        "it": "Il tuo team",
+        "en": "Your team"
+      }
+    },
+    {
+      "n": 5,
+      "id": "c-avisos",
+      "titulo": {
+        "es": "Avisos",
+        "it": "Avvisi",
+        "en": "Reminders"
+      }
+    }
+  ],
+  "videos": [
+    {
+      "id": "elegir-tipos",
+      "n": 4,
+      "capitulo": 1,
+      "titulo": {
+        "es": "Elegir qué vencimientos controlas",
+        "it": "Scegliere quali scadenze controlli",
+        "en": "Choose which due dates you track"
+      },
+      "estado": "disponible",
+      "duracion": 36,
+      "fuentes": {
+        "es": {
+          "video": "v/elegir-tipos.es.496e5346.mp4",
+          "bytes": 1620621,
+          "sha256": "496e53467dd2019476d62028a155e07a90dc9dd34d4c5ee3fca44bcc8ea0dc87"
+        }
+      },
+      "subtitulos": {
+        "es": "v/elegir-tipos.es.496e5346.es.vtt"
+      },
+      "pantallas": [
+        "plantilla"
+      ],
+      "modos": [
+        "empresa",
+        "hogar"
+      ]
+    },
+    {
+      "id": "agregar",
+      "n": 8,
+      "capitulo": 2,
+      "titulo": {
+        "es": "Agregar un vencimiento",
+        "it": "Aggiungere una scadenza",
+        "en": "Add a due date"
+      },
+      "estado": "disponible",
+      "duracion": 37,
+      "fuentes": {
+        "es": {
+          "video": "v/agregar.es.d14f63f9.mp4",
+          "bytes": 1128803,
+          "sha256": "d14f63f9845960f4f56e1d5794db69743bdee2380803dd10b60b821564047774"
+        }
+      },
+      "subtitulos": {
+        "es": "v/agregar.es.d14f63f9.es.vtt"
+      },
+      "pantallas": [
+        "documentoNuevo",
+        "inicio"
+      ],
+      "modos": [
+        "empresa",
+        "hogar"
+      ]
+    },
+    {
+      "id": "renovar",
+      "n": 12,
+      "capitulo": 2,
+      "titulo": {
+        "es": "Renovar un vencimiento",
+        "it": "Rinnovare una scadenza",
+        "en": "Renew a due date"
+      },
+      "estado": "disponible",
+      "duracion": 44,
+      "fuentes": {
+        "es": {
+          "video": "v/renovar.es.33b3fdd1.mp4",
+          "bytes": 1683387,
+          "sha256": "33b3fdd1cd9c6210aa3d416434cef100f18b7a55eb3500a8d09bb4a98622fa65"
+        }
+      },
+      "subtitulos": {
+        "es": "v/renovar.es.33b3fdd1.es.vtt"
+      },
+      "pantallas": [
+        "renovar"
+      ],
+      "modos": [
+        "empresa",
+        "hogar"
+      ]
+    },
+    {
+      "id": "whatsapp",
+      "n": 22,
+      "capitulo": 4,
+      "titulo": {
+        "es": "Avisar a un empleado por WhatsApp",
+        "it": "Avvisare un dipendente su WhatsApp",
+        "en": "Notify an employee on WhatsApp"
+      },
+      "estado": "disponible",
+      "duracion": 34,
+      "fuentes": {
+        "es": {
+          "video": "v/whatsapp.es.08768cc6.mp4",
+          "bytes": 1262365,
+          "sha256": "08768cc62046ec4f608b16d0f9125b4fc5f27dbc4bd82ee1f10b508a2c6431ea"
+        }
+      },
+      "subtitulos": {
+        "es": "v/whatsapp.es.08768cc6.es.vtt"
+      },
+      "pantallas": [
+        "detalle"
+      ],
+      "modos": [
+        "empresa"
+      ]
+    },
+    {
+      "id": "invitar",
+      "n": 23,
+      "capitulo": 4,
+      "titulo": {
+        "es": "Invitar a tu gerente o a tu contador",
+        "it": "Invitare il tuo responsabile o il commercialista",
+        "en": "Invite your manager or accountant"
+      },
+      "estado": "disponible",
+      "duracion": 44,
+      "fuentes": {
+        "es": {
+          "video": "v/invitar.es.b955a490.mp4",
+          "bytes": 1685159,
+          "sha256": "b955a4900a91ec35bf2712f9e2fcd1b2547c10d48001c1332e951e2ab8deed94"
+        }
+      },
+      "subtitulos": {
+        "es": "v/invitar.es.b955a490.es.vtt"
+      },
+      "pantallas": [
+        "invitar",
+        "usuarios"
+      ],
+      "modos": [
+        "empresa"
+      ]
+    },
+    {
+      "id": "no-llegan",
+      "n": 29,
+      "capitulo": 5,
+      "titulo": {
+        "es": "No me llegan los avisos: qué revisar",
+        "it": "Non mi arrivano gli avvisi: cosa controllare",
+        "en": "Reminders not arriving: what to check"
+      },
+      "estado": "disponible",
+      "duracion": 44,
+      "fuentes": {
+        "es": {
+          "video": "v/no-llegan.es.537de472.mp4",
+          "bytes": 1781637,
+          "sha256": "537de47202c73fe46df4d1c748cd1145887bdec58089188c9d2aa3071ae8d821"
+        }
+      },
+      "subtitulos": {
+        "es": "v/no-llegan.es.537de472.es.vtt"
+      },
+      "pantallas": [
+        "avisos"
+      ],
+      "modos": [
+        "empresa",
+        "hogar"
+      ]
+    }
+  ]
+}
