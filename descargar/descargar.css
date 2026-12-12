@@ -1,0 +1,10 @@
+/* 365aldia.com/descargar — se suma a /estilo.css (mismos colores y letra). */
+.descargar { text-align: center; padding-bottom: 32px; }
+.pronto { font-size: 21px; font-weight: 700; color: var(--azul); margin: 28px 0 8px; }
+.yendo { font-size: 19px; font-weight: 700; margin: 24px 0 4px; }
+/* Insignias: misma altura (Google Play no más pequeña que la otra; mínimos 40 px Apple, 28 px Google),
+   espacio libre de 1/4 de la altura alrededor de cada una. */
+.insignias { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 28px; padding: 14px; margin: 8px 0; }
+.insignia { display: inline-block; line-height: 0; }
+.insignia img { height: 56px; width: auto; display: block; }
+.legal { color: var(--suave); font-size: 12px; line-height: 1.5; margin-top: 36px; }
