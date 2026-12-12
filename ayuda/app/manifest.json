@@ -1,10 +1,19 @@
 {
   "formato": 1,
-  "generado": "2026-12-11",
+  "generado": "2026-12-12",
   "base": "https://365aldia.com/ayuda/app/",
   "capitulos": [
     {
       "n": 1,
+      "id": "c-presentacion",
+      "titulo": {
+        "es": "Presentación",
+        "it": "Presentazione",
+        "en": "Introduction"
+      }
+    },
+    {
+      "n": 3,
       "id": "c-activa",
       "titulo": {
         "es": "Activa la app",
@@ -13,7 +22,7 @@
       }
     },
     {
-      "n": 2,
+      "n": 4,
       "id": "c-vencimientos",
       "titulo": {
         "es": "Tus vencimientos",
@@ -22,7 +31,7 @@
       }
     },
     {
-      "n": 4,
+      "n": 6,
       "id": "c-equipo",
       "titulo": {
         "es": "Tu equipo",
@@ -31,7 +40,7 @@
       }
     },
     {
-      "n": 5,
+      "n": 7,
       "id": "c-avisos",
       "titulo": {
         "es": "Avisos",
@@ -42,9 +51,52 @@
   ],
   "videos": [
     {
-      "id": "elegir-tipos",
-      "n": 4,
+      "id": "presentacion",
+      "n": 1,
       "capitulo": 1,
+      "titulo": {
+        "es": "365AlDia en pocos minutos",
+        "it": "365AlDia in pochi minuti",
+        "en": "365AlDia in a few minutes"
+      },
+      "estado": "disponible",
+      "duracion": 244,
+      "fuentes": {
+        "es": {
+          "video": "v/presentacion.es.7180ca5f.mp4",
+          "bytes": 9117187,
+          "sha256": "7180ca5fa7be74084ad85dd21b16fe4991a01e2f83637a6e77067f9e621b6407"
+        },
+        "it": {
+          "video": "v/presentacion.it.a11a5568.mp4",
+          "bytes": 9341160,
+          "sha256": "a11a556857187b8933bbdb11932e0cda4c4028bb8e5bb59d5223b74fbf550b8f"
+        },
+        "en": {
+          "video": "v/presentacion.en.369728a5.mp4",
+          "bytes": 9214447,
+          "sha256": "369728a5fa1ea5d6ba5c4777da93c05fe4ad8fca0e79b941968a63d6da704b27"
+        }
+      },
+      "subtitulos": {
+        "es": "v/presentacion.es.7180ca5f.es.vtt",
+        "it": "v/presentacion.it.a11a5568.it.vtt",
+        "en": "v/presentacion.en.369728a5.en.vtt"
+      },
+      "pantallas": [
+        "inicio",
+        "ajustes",
+        "cursoVideo"
+      ],
+      "modos": [
+        "empresa",
+        "hogar"
+      ]
+    },
+    {
+      "id": "elegir-tipos",
+      "n": 9,
+      "capitulo": 3,
       "titulo": {
         "es": "Elegir qué vencimientos controlas",
         "it": "Scegliere quali scadenze controlli",
@@ -72,8 +124,8 @@
     },
     {
       "id": "agregar",
-      "n": 8,
-      "capitulo": 2,
+      "n": 16,
+      "capitulo": 4,
       "titulo": {
         "es": "Agregar un vencimiento",
         "it": "Aggiungere una scadenza",
@@ -102,8 +154,8 @@
     },
     {
       "id": "renovar",
-      "n": 12,
-      "capitulo": 2,
+      "n": 19,
+      "capitulo": 4,
       "titulo": {
         "es": "Renovar un vencimiento",
         "it": "Rinnovare una scadenza",
@@ -131,8 +183,8 @@
     },
     {
       "id": "whatsapp",
-      "n": 22,
-      "capitulo": 4,
+      "n": 52,
+      "capitulo": 6,
       "titulo": {
         "es": "Avisar a un empleado por WhatsApp",
         "it": "Avvisare un dipendente su WhatsApp",
@@ -159,8 +211,8 @@
     },
     {
       "id": "invitar",
-      "n": 23,
-      "capitulo": 4,
+      "n": 53,
+      "capitulo": 6,
       "titulo": {
         "es": "Invitar a tu gerente o a tu contador",
         "it": "Invitare il tuo responsabile o il commercialista",
@@ -188,8 +240,8 @@
     },
     {
       "id": "no-llegan",
-      "n": 29,
-      "capitulo": 5,
+      "n": 73,
+      "capitulo": 7,
       "titulo": {
         "es": "No me llegan los avisos: qué revisar",
         "it": "Non mi arrivano gli avvisi: cosa controllare",
