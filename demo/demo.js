@@ -1,0 +1,91 @@
+// Pagina /demo/ (demo-web, decisione di Stefano 13/12/2026): selettore es/it/en e cornice di telefono.
+// La build web della app (ramo demo-web di 365AlDia, M) va in demo/app/ e riceve la lingua come ?idioma=xx.
+// Finché demo/app/index.html non esiste la pagina mostra «muy pronto». Nessun dato esce dal navegador:
+// nessuna richiesta fuori da questo sito (CSP connect-src/frame-src 'self').
+(function () {
+  'use strict';
+  var TESTI = {
+    es: {
+      titulo: 'Prueba 365AlDia sin instalar nada',
+      lema: 'Una demo con datos inventados. Lo que cambies se queda solo en este navegador.',
+      pronto: 'La demo estará disponible muy pronto.',
+      nota: 'La app de verdad funciona en Android y iPhone, también sin internet.',
+      privacidad: 'Política de Privacidad',
+      terminos: 'Términos y Condiciones',
+      pagina: 'Demo de 365AlDia — 365AlDia'
+    },
+    it: {
+      titulo: 'Prova 365AlDia senza installare niente',
+      lema: 'Una demo con dati inventati. Quello che cambi resta solo in questo browser.',
+      pronto: 'La demo sarà disponibile molto presto.',
+      nota: "L'app vera funziona su Android e iPhone, anche senza internet.",
+      privacidad: 'Informativa sulla privacy',
+      terminos: 'Termini e condizioni',
+      pagina: 'Demo di 365AlDia — 365AlDia'
+    },
+    en: {
+      titulo: 'Try 365AlDia without installing anything',
+      lema: 'A demo with made-up data. Whatever you change stays only in this browser.',
+      pronto: 'The demo will be available very soon.',
+      nota: 'The real app works on Android and iPhone, even without internet.',
+      privacidad: 'Privacy Policy',
+      terminos: 'Terms and Conditions',
+      pagina: '365AlDia demo — 365AlDia'
+    }
+  };
+  var APP = 'app/index.html';
+  var disponibile = false;
+
+  function idiomaIniziale() {
+    var q = new URLSearchParams(location.search).get('idioma');
+    if (q && TESTI[q]) return q;
+    var n = (navigator.language || 'es').slice(0, 2).toLowerCase();
+    return TESTI[n] ? n : 'es';
+  }
+
+  function metti(id, testo) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = testo;
+  }
+
+  function usa(idioma) {
+    var t = TESTI[idioma];
+    document.documentElement.lang = idioma;
+    document.title = t.pagina;
+    metti('titulo', t.titulo);
+    metti('lema', t.lema);
+    metti('pronto', t.pronto);
+    metti('nota', t.nota);
+    metti('pie-privacidad', t.privacidad);
+    metti('pie-terminos', t.terminos);
+    var bottoni = document.querySelectorAll('.idiomas button');
+    for (var i = 0; i < bottoni.length; i++) {
+      bottoni[i].setAttribute('aria-pressed', bottoni[i].getAttribute('data-idioma') === idioma ? 'true' : 'false');
+    }
+    if (disponibile) document.getElementById('app').src = APP + '?idioma=' + idioma;
+    var u = new URL(location.href);
+    u.searchParams.set('idioma', idioma);
+    history.replaceState(null, '', u);
+  }
+
+  var attuale = idiomaIniziale();
+  var bottoni = document.querySelectorAll('.idiomas button');
+  for (var i = 0; i < bottoni.length; i++) {
+    bottoni[i].addEventListener('click', function (e) {
+      attuale = e.currentTarget.getAttribute('data-idioma');
+      usa(attuale);
+    });
+  }
+  usa(attuale);
+
+  fetch(APP, { method: 'HEAD', cache: 'no-store' })
+    .then(function (r) {
+      if (!r.ok) return;
+      disponibile = true;
+      document.getElementById('pronto').hidden = true;
+      var f = document.getElementById('app');
+      f.hidden = false;
+      f.src = APP + '?idioma=' + attuale;
+    })
+    .catch(function () { /* resta «muy pronto» */ });
+})();
