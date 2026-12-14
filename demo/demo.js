@@ -62,7 +62,7 @@
     for (var i = 0; i < bottoni.length; i++) {
       bottoni[i].setAttribute('aria-pressed', bottoni[i].getAttribute('data-idioma') === idioma ? 'true' : 'false');
     }
-    if (disponibile) document.getElementById('app').src = APP + '?idioma=' + idioma;
+    if (disponibile) document.getElementById('app').src = 'app/?idioma=' + idioma;
     var u = new URL(location.href);
     u.searchParams.set('idioma', idioma);
     history.replaceState(null, '', u);
@@ -85,7 +85,7 @@
       document.getElementById('pronto').hidden = true;
       var f = document.getElementById('app');
       f.hidden = false;
-      f.src = APP + '?idioma=' + attuale;
+      f.src = 'app/?idioma=' + attuale;
     })
     .catch(function () { /* resta «muy pronto» */ });
 })();
