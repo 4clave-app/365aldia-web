@@ -200,6 +200,14 @@ details p { padding: 0 20px 18px; color: var(--suave); }
 @media (max-width: 420px) { .linea-tiempo { grid-template-columns: 1fr; } .acciones .btn { flex: 1 1 100%; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
+<style>
+.periodo{display:flex;justify-content:center;gap:0;margin:8px auto 20px;border:1px solid #d5dbe5;border-radius:999px;width:max-content;padding:4px;background:#fff}
+.periodo button{font:inherit;font-weight:600;border:0;background:none;padding:8px 18px;border-radius:999px;cursor:pointer;color:#1b2333}
+.periodo button[aria-pressed="true"]{background:#0b3d91;color:#fff}
+.ahorro-tag{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:999px;background:#e3f4e8;color:#14692f;font-size:.85em}
+.periodo button[aria-pressed="true"] .ahorro-tag{background:#fff;color:#14692f}
+.ahorras{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:999px;background:#e3f4e8;color:#14692f;font-weight:700;font-size:.9em}
+</style>
 </head>
 <body>
 <a class="saltar" href="#contenido">Ir al contenido</a>
@@ -334,6 +342,10 @@ details p { padding: 0 20px 18px; color: var(--suave); }
   <div class="envoltura">
     <div class="cabeza"><span class="sobre">Precios</span><h2 id="h-precios">Empieza gratis. Paga cuando crezcas.</h2></div>
     <p class="lanzamiento"><b>Lanzamiento</b> Hasta el 31 de marzo de 2027: elige 14 días gratis del Pro o 30 % menos el primer año.</p>
+    <div class="periodo" role="group" aria-label="Forma de pago">
+      <button type="button" data-periodo="mes" aria-pressed="true">Mensual</button>
+      <button type="button" data-periodo="anio" aria-pressed="false">Anual <span class="ahorro-tag">−10%</span></button>
+    </div>
     <div class="precios">
       <article class="plan">
         <h3>Gratis</h3><p class="para">Para probar con lo más importante.</p>
@@ -343,13 +355,13 @@ details p { padding: 0 20px 18px; color: var(--suave); }
       </article>
       <article class="plan">
         <h3>Plus</h3><p class="para">Para quien lleva todo solo.</p>
-        <div class="monto">4,99 <small>USD al mes</small></div><p class="anual">o 52,99 USD al año</p>
+        <div class="monto" data-mes="4.99" data-anio="52.99">4,99 <small>USD al mes</small></div><p class="anual" data-plan="plus">o 52,99 USD al año</p>
         <ul><li>Vencimientos sin límite</li><li>1 sucursal o tu casa</li><li>Exportar a Excel y PDF</li><li>Proveedores y responsables</li><li>Comparte todo con 1 persona, solo para ver</li></ul>
         <a class="btn btn-secundario" href="#descargar">Empezar con Plus</a>
       </article>
       <article class="plan destacado">
         <h3>Pro</h3><p class="para">Para tu equipo y tus sucursales.</p>
-        <div class="monto">17,99 <small>USD al mes</small></div><p class="anual">1 sucursal + tu hogar gratis · cada sucursal más 9,99 USD</p>
+        <div class="monto" data-mes="17.99" data-anio="193.99">17,99 <small>USD al mes</small></div><p class="anual" data-plan="pro">1 sucursal + tu hogar gratis · cada sucursal más 9,99 USD al mes</p>
         <ul><li>Todo lo del Plus</li><li>Invita a tu gerente, contador o familia</li><li>Tus empleados ven sus vencimientos</li><li>Hasta 10 sucursales</li><li>Fotos compartidas con tu equipo</li></ul>
         <a class="btn btn-primario" href="#descargar">Probar 14 días gratis</a>
       </article>
@@ -418,6 +430,24 @@ document.querySelectorAll('[data-abrir-demo]').forEach(function (b) {
     document.getElementById('demo').scrollIntoView({ block: 'center' });
   });
 });
+</script>
+<script>
+// Selettore Mensual/Anual: il prezzo grande resta «al mes»; con Anual mostra il totale annuo e il risparmio calcolato.
+(function(){
+  function f(n){return n.toFixed(2).replace('.',',');}
+  var notaPro=document.querySelector('[data-plan="pro"]').innerHTML, notaPlus=document.querySelector('[data-plan="plus"]').innerHTML;
+  function usa(p){
+    document.querySelectorAll('.periodo button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-periodo')===p?'true':'false');});
+    document.querySelectorAll('.monto[data-mes]').forEach(function(m){
+      var mes=parseFloat(m.getAttribute('data-mes')), anio=parseFloat(m.getAttribute('data-anio'));
+      var nota=m.nextElementSibling, pro=nota.getAttribute('data-plan')==='pro';
+      if(p==='mes'){m.innerHTML=f(mes)+' <small>USD al mes</small>';nota.innerHTML=pro?notaPro:notaPlus;}
+      else{var ahorro=mes*12-anio;m.innerHTML=f(Math.floor(anio/12*100)/100)+' <small>USD al mes</small>';
+        nota.innerHTML=f(anio)+' USD al año'+(pro?' · 1 sucursal + tu hogar gratis':'')+'<br><span class="ahorras">Ahorras '+f(ahorro)+' USD al año</span>';}
+    });
+  }
+  document.querySelectorAll('.periodo button').forEach(function(b){b.addEventListener('click',function(){usa(b.getAttribute('data-periodo'));});});
+})();
 </script>
 </body>
 </html>
