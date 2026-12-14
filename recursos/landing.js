@@ -31,8 +31,9 @@
     });
   });
 
-  // 3. Schede per persona (ARIA tabs). Senza JavaScript i pannelli restano tutti visibili.
-  var lista = doc.querySelector('[role="tablist"]');
+  // 3. Schede per persona (ARIA tabs), solo quelle di «Per chi». Senza JavaScript i pannelli restano tutti visibili.
+  //    Le altre liste di schede della pagina (es. «In più») le accende /recursos/schede.js.
+  var lista = doc.querySelector('#para-quien [role="tablist"]');
   if (lista) {
     var tabs = Array.prototype.slice.call(lista.querySelectorAll('[role="tab"]'));
     var elegir = function (i, foco) {
@@ -96,6 +97,26 @@
       setTimeout(function () { if (doc.activeElement && doc.activeElement.tagName === 'IFRAME') quitar(); }, 0);
     });
   }
+
+  // 4d. Link verso una domanda <details> (es. «Perché?» del Pro): la apre. Al tocco, all'hashchange e all'arrivo con #id.
+  var apriDomanda = function (id) {
+    var d = id ? doc.getElementById(id) : null;
+    if (d && d.tagName === 'DETAILS') d.open = true;
+  };
+  doc.querySelectorAll('a[href*="#"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      if (a.pathname === location.pathname && a.hash) apriDomanda(decodeURIComponent(a.hash.slice(1)));
+    });
+  });
+  window.addEventListener('hashchange', function () { apriDomanda(decodeURIComponent(location.hash.slice(1))); });
+  if (location.hash) apriDomanda(decodeURIComponent(location.hash.slice(1)));
+
+  // 4e. Menu del telefono: si chiude al tocco su una voce.
+  doc.querySelectorAll('.menu-movil').forEach(function (m) {
+    m.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { m.open = false; });
+    });
+  });
 
   // 5. Demo vera: parte da sola DOPO il primo disegno (load + momento libero). Prima si vede il segnaposto
   //    statico identico (stesse misure 393×852: nessuno spostamento). L'iframe appare solo quando è pronto.
