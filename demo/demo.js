@@ -89,3 +89,19 @@
     })
     .catch(function () { /* resta «muy pronto» */ });
 })();
+
+// Scala: la cornice è sempre 421×880 (schermo 393×852 come l'iPhone); sui telefoni e finestre piccole si rimpicciolisce tutta.
+(function () {
+  function adatta() {
+    var t = document.getElementById('telefono'), c = document.getElementById('contenitore');
+    if (!t || !c) return;
+    var w = Math.min(document.documentElement.clientWidth - 16, 421);
+    var s = Math.min(1, w / 421);
+    t.style.transform = 'scale(' + s + ')';
+    c.style.width = (421 * s) + 'px';
+    c.style.height = (880 * s + 20) + 'px';
+  }
+  window.addEventListener('resize', adatta);
+  document.addEventListener('DOMContentLoaded', adatta);
+  adatta();
+})();

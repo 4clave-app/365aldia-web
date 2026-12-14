@@ -3,9 +3,10 @@
 .idiomas { display: flex; justify-content: center; gap: 8px; margin: 16px 0 4px; }
 .idiomas button { font: inherit; font-size: 15px; padding: 6px 12px; border: 1px solid var(--borde); border-radius: 999px; background: var(--superficie); color: var(--texto); cursor: pointer; }
 .idiomas button[aria-pressed="true"] { background: var(--azul); border-color: var(--azul); color: #fff; }
-.telefono { width: 421px; max-width: 100%; margin: 20px auto; padding: 14px; border-radius: 44px; background: #1b2333; box-shadow: 0 10px 30px rgba(11, 61, 145, 0.18); box-sizing: border-box; }
-.pantalla { position: relative; height: 852px; max-height: 85vh; border-radius: 32px; overflow: hidden; background: var(--fondo); display: flex; align-items: center; justify-content: center; }
+.telefono { width: 421px; margin: 20px auto; padding: 14px; transform-origin: top center; border-radius: 44px; background: #1b2333; box-shadow: 0 10px 30px rgba(11, 61, 145, 0.18); box-sizing: border-box; }
+.pantalla { position: relative; width: 393px; height: 852px; border-radius: 32px; overflow: hidden; background: var(--fondo); display: flex; align-items: center; justify-content: center; }
 .pantalla iframe { width: 100%; height: 100%; border: 0; background: #fff; }
 .pronto { color: var(--suave); padding: 0 24px; }
 .nota { color: var(--suave); font-size: 15px; }
-@media (max-width: 420px) { .telefono { padding: 0; border-radius: 0; background: none; box-shadow: none; } .pantalla { border-radius: 14px; border: 1px solid var(--borde); height: 75vh; } }
+.contenitore { margin: 0 auto; }
+/* Su ogni schermo la demo ha SEMPRE 393×852 come l'iPhone: si rimpicciolisce tutta insieme (stesso contenuto del computer). */
