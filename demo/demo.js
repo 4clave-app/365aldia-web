@@ -95,7 +95,7 @@
   function adatta() {
     var t = document.getElementById('telefono'), c = document.getElementById('contenitore');
     if (!t || !c) return;
-    var w = Math.min(c.parentElement.clientWidth, document.documentElement.clientWidth - 16, 421);
+    var cs = getComputedStyle(c.parentElement); var dentro = c.parentElement.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); var w = Math.min(dentro, document.documentElement.clientWidth - 24, 421);
     var s = Math.min(1, w / 421);
     t.style.transform = 'scale(' + s + ')';
     c.style.width = (421 * s) + 'px';
