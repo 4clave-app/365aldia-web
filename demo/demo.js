@@ -95,11 +95,11 @@
   function adatta() {
     var t = document.getElementById('telefono'), c = document.getElementById('contenitore');
     if (!t || !c) return;
-    var w = Math.min(document.documentElement.clientWidth - 16, 421);
+    var w = Math.min(c.parentElement.clientWidth, document.documentElement.clientWidth - 16, 421);
     var s = Math.min(1, w / 421);
     t.style.transform = 'scale(' + s + ')';
     c.style.width = (421 * s) + 'px';
-    c.style.height = (880 * s + 20) + 'px';
+    c.style.height = (880 * s + 40) + 'px';
   }
   window.addEventListener('resize', adatta);
   document.addEventListener('DOMContentLoaded', adatta);
