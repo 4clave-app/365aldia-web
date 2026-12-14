@@ -58,6 +58,11 @@
     metti('nota', t.nota);
     metti('pie-privacidad', t.privacidad);
     metti('pie-terminos', t.terminos);
+    // Le pagine legali seguono la lingua scelta (lo spagnolo è la versione valida).
+    var suffisso = idioma === 'es' ? '/' : '/' + idioma + '/';
+    var pp = document.getElementById('pie-privacidad'), pt = document.getElementById('pie-terminos');
+    if (pp) pp.href = '/privacidad' + suffisso;
+    if (pt) pt.href = '/terminos' + suffisso;
     var bottoni = document.querySelectorAll('.idiomas button');
     for (var i = 0; i < bottoni.length; i++) {
       bottoni[i].setAttribute('aria-pressed', bottoni[i].getAttribute('data-idioma') === idioma ? 'true' : 'false');
