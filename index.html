@@ -69,7 +69,10 @@ p { margin: 0; }
 .telefono-zona { position: relative; display: flex; justify-content: center; }
 .telefono { position: relative; width: 340px; aspect-ratio: 393 / 852; border-radius: 48px; background: #1B2333; padding: 12px; box-shadow: 0 40px 80px -30px rgba(11,61,145,.45), 0 10px 30px -10px rgba(17,24,39,.3); }
 .pantalla { position: relative; width: 100%; height: 100%; border-radius: 37px; overflow: hidden; background: #F6F7F9; }
-.pantalla img, .pantalla iframe { width: 100%; height: 100%; object-fit: cover; object-position: top; border: 0; }
+.pantalla img { width: 100%; height: 100%; object-fit: cover; object-position: top; border: 0; }
+.pantalla iframe { position:absolute; top:0; left:0; width:393px; height:852px; border:0; transform-origin:top left; }
+.aviso { transition: opacity .3s; }
+.aviso.via { opacity:0; pointer-events:none; }
 .probar { position: absolute; left: 50%; bottom: 84px; transform: translateX(-50%); white-space: nowrap; box-shadow: 0 10px 24px -6px rgba(11,61,145,.6); }
 .probar::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #47CD89; box-shadow: 0 0 0 4px rgba(71,205,137,.3); }
 .nota-demo { position: absolute; bottom: -52px; left: -40px; right: -40px; text-align: center; color: var(--tenue); font-size: 0.85rem; }
@@ -125,6 +128,7 @@ section { padding: 88px 0; }
 .garantias li::before { content: ""; position: absolute; left: 18px; top: 19px; width: 20px; height: 20px; border-radius: 50%; background: #47CD89 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat; }
 
 /* Video */
+.video-vero { display:block; width:100%; aspect-ratio:16/9; border-radius:24px; background:#0B3D91; box-shadow:0 30px 60px -30px rgba(11,61,145,.45); }
 .video { position: relative; border-radius: 24px; overflow: hidden; aspect-ratio: 16 / 9; background: linear-gradient(135deg, #0B3D91, #082C69); display: grid; place-items: center; color: #fff; text-align: center; border: 0; width: 100%; cursor: pointer; font: inherit; }
 .video .play { width: 84px; height: 84px; border-radius: 50%; background: #fff; display: grid; place-items: center; margin: 0 auto 18px; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
 .video .play svg { width: 30px; height: 30px; margin-left: 5px; fill: #0B3D91; }
@@ -245,6 +249,8 @@ details p { padding: 0 20px 18px; color: var(--suave); }
       <p class="micro"><span>Gratis para empezar</span><span>Sin tarjeta</span><span>Android y iPhone</span><span>Funciona sin internet</span></p>
     </div>
     <div class="telefono-zona" id="demo">
+      <div class="aviso aviso-1" aria-hidden="true"><img src="img/icon-128.png" alt=""><div><b>Vence en 7 días · Permiso de Bomberos</b><small>La Fonda de Mari · Casco Viejo</small></div></div>
+      <div class="aviso aviso-2" aria-hidden="true"><img src="img/icon-128.png" alt=""><div><b>3 vencimientos por revisar</b><small>La Fonda de Mari · 1 vencido, 2 en 30 días</small></div></div>
       <div class="telefono">
         <div class="pantalla" id="pantalla">
           <img src="img/demo_inicio_es.webp" width="393" height="852" alt="La pantalla Inicio de 365AlDia: La Fonda de Mari, con 4 vencidos, 6 próximos, 12 al día y 3 guardados." fetchpriority="high">
@@ -329,10 +335,7 @@ details p { padding: 0 20px 18px; color: var(--suave); }
 <section aria-labelledby="h-video" style="padding-top:0">
   <div class="envoltura">
     <div class="cabeza"><span class="sobre">Curso en video</span><h2 id="h-video">Aprende en pocos minutos.</h2><p>Un video corto para empezar. Y un video para cada pantalla cuando lo necesites.</p></div>
-    <button class="video" type="button" aria-label="Ver el video de presentación">
-      <img class="marco-tel" src="img/demo_inicio_es.webp" alt="" loading="lazy" width="393" height="852">
-      <span><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><b>Qué es 365AlDia</b><small>Unos 3 minutos · Con subtítulos</small></span>
-    </button>
+    <video class="video-vero" controls preload="metadata" playsinline src="video/presentacion.es.720.mp4#t=5" aria-label="Video de presentación de 365AlDia"></video>
   </div>
 </section>
 
@@ -416,6 +419,12 @@ function cargarDemo() {
       f.title = 'Demo de 365AlDia';
       p.innerHTML = '';
       p.appendChild(f);
+      var adatta = function(){ f.style.transform = 'scale(' + (p.clientWidth / 393) + ',' + (p.clientHeight / 852) + ')'; };
+      adatta(); window.addEventListener('resize', adatta);
+      // Le due notifiche d'esempio spariscono appena si tocca l'app (decisione di Stefano 14/12/2026).
+      var via = function(){ document.querySelectorAll('.aviso').forEach(function(a){ a.classList.add('via'); }); };
+      window.addEventListener('blur', function(){ setTimeout(function(){ if (document.activeElement === f) via(); }, 0); });
+      p.addEventListener('pointerdown', via);
       var t = document.querySelector('.probar'); if (t) t.remove();
     }
 }
