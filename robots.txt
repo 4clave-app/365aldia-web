@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://365aldia.com/sitemap.xml
