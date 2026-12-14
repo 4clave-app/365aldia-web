@@ -442,7 +442,7 @@ document.querySelectorAll('[data-abrir-demo]').forEach(function (b) {
       var mes=parseFloat(m.getAttribute('data-mes')), anio=parseFloat(m.getAttribute('data-anio'));
       var nota=m.nextElementSibling, pro=nota.getAttribute('data-plan')==='pro';
       if(p==='mes'){m.innerHTML=f(mes)+' <small>USD al mes</small>';nota.innerHTML=pro?notaPro:notaPlus;}
-      else{var ahorro=mes*12-anio;m.innerHTML=f(Math.floor(anio/12*100)/100)+' <small>USD al mes</small>';
+      else{var ahorro=mes*12-anio;m.innerHTML=f(Math.round(anio/12*100)/100)+' <small>USD al mes</small>';
         nota.innerHTML=f(anio)+' USD al año'+(pro?' · 1 sucursal + tu hogar gratis':'')+'<br><span class="ahorras">Ahorras '+f(ahorro)+' USD al año</span>';}
     });
   }
