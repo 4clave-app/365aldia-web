@@ -112,7 +112,7 @@
       iframe.style.transform = 'scale(' + k + ')';
     };
     // pantalla: una delle schermate che la demo accetta dalla sua radice (?pantalla=compartido…)
-    var PANTALLAS = ['inicio', 'compartido', 'mapa', 'empleados', 'ajustes', 'curso-video'];
+    var PANTALLAS = ['inicio', 'compartido', 'guardados', 'mapa', 'empleados', 'ajustes', 'curso-video'];
     var srcCon = function (pantalla) {
       var src = pantallaEl.getAttribute('data-demo-src');
       return PANTALLAS.indexOf(pantalla) >= 0 ? src + '&pantalla=' + pantalla : src;
