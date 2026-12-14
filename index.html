@@ -245,11 +245,20 @@ details p { padding: 0 20px 18px; color: var(--suave); }
       <p class="lema">Guarda los permisos, licencias y certificados de tu negocio. Te avisamos antes de que venzan.</p>
       <div class="acciones">
         <a class="btn btn-primario" href="#demo" data-abrir-demo>Pruébala aquí, sin instalar</a>
-        <a class="btn btn-secundario" href="#presentacion" onclick="setTimeout(function(){var v=document.querySelector('.video-vero');if(v)v.play();},600)">▶ Ver la presentación (4 min)</a>
+        <a class="btn btn-secundario" href="#presentacion-hero" onclick="var v=document.querySelector('.video-vero');if(v)v.play();return false;">▶ Ver la presentación (4 min)</a>
       </div>
       <p class="micro"><span>Gratis para empezar</span><span>Sin tarjeta</span><span>Android y iPhone</span><span>Funciona sin internet</span></p>
     </div>
-    <div class="telefono-zona" id="demo">
+    <div class="telefono-zona" id="presentacion-hero">
+      <video class="video-vero" controls preload="metadata" playsinline src="video/presentacion.es.720.mp4#t=5" aria-label="Video de presentación de 365AlDia"></video>
+    </div>
+  </div>
+</section>
+
+<section id="prueba" aria-labelledby="h-prueba">
+  <div class="envoltura">
+    <div class="cabeza"><span class="sobre">Pruébala aquí</span><h2 id="h-prueba">Toca, mira y prueba. Sin instalar nada.</h2><p>Es la app de verdad, con datos inventados.</p></div>
+    <div class="telefono-zona" id="demo" style="margin:24px auto 0;width:max-content">
       <div class="aviso aviso-1" aria-hidden="true"><img src="img/icon-128.png" alt=""><div><b>Vence en 7 días · Permiso de Bomberos</b><small>La Fonda de Mari · Casco Viejo</small></div></div>
       <div class="aviso aviso-2" aria-hidden="true"><img src="img/icon-128.png" alt=""><div><b>3 vencimientos por revisar</b><small>La Fonda de Mari · 1 vencido, 2 en 30 días</small></div></div>
       <div class="telefono">
@@ -260,13 +269,6 @@ details p { padding: 0 20px 18px; color: var(--suave); }
         <p class="nota-demo">Demo con datos inventados. Lo que cambies se queda en tu navegador.</p>
       </div>
     </div>
-  </div>
-</section>
-
-<section id="presentacion" aria-labelledby="h-video">
-  <div class="envoltura">
-    <div class="cabeza"><span class="sobre">Presentación</span><h2 id="h-video">Conoce 365AlDia en 4 minutos.</h2><p>Mira cómo funciona, de principio a fin.</p></div>
-    <video class="video-vero" controls preload="metadata" playsinline src="video/presentacion.es.720.mp4#t=5" aria-label="Video de presentación de 365AlDia"></video>
   </div>
 </section>
 
