@@ -1,5 +1,5 @@
 // 365aldia.com/ — sceglie la lingua: prima quella ricordata (localStorage, nessun cookie), poi quella del browser,
-// altrimenti lo spagnolo. Solo fra le lingue attive (data-idiomas): il portoghese spento cade sullo spagnolo.
+// altrimenti l'inglese (decisione di Stefano 14/12/2026). Solo fra le lingue attive (data-idiomas): il portoghese spento cade sullo spagnolo.
 (function () {
   'use strict';
   var activos = (document.documentElement.getAttribute('data-idiomas') || 'es').split(',');
@@ -15,5 +15,5 @@
     }
   }
   var sufijo = document.documentElement.getAttribute('data-sufijo') || ''; // /ayuda/ → curso/
-  location.replace('/' + (elegido || 'es') + '/' + sufijo);
+  location.replace('/' + (elegido || (activos.indexOf('en') >= 0 ? 'en' : 'es')) + '/' + sufijo);
 })();
