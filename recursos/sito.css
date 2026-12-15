@@ -251,7 +251,7 @@ h1 br{display:none}
 .fila b{display:block;font-size:.9375rem;font-weight:600;line-height:1.25;color:var(--testo)}
 .fila small{color:var(--grigio);font-size:.8125rem}
 .punto{width:20px;height:20px;border-radius:50%;border:2px solid;display:grid;place-items:center;font:700 11px/1 var(--font)}
-.p-ok{color:var(--verde)}.p-am{color:var(--ambra)}.p-ro{color:var(--rosso)}
+.p-ok{color:var(--verde-azione)}.p-am{color:var(--ambra)}.p-ro{color:var(--rosso)}
 .pill{font:600 .75rem/1 var(--font);padding:6px 9px;border-radius:999px;white-space:nowrap}
 .e-ok{color:var(--verde-scuro);background:var(--verdino)}.e-am{color:#8A4B05;background:#FDF3E6}.e-ro{color:#9B1F15;background:#FCEDEC}
 

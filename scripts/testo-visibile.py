@@ -21,7 +21,9 @@ import subprocess
 import sys
 from html.parser import HTMLParser
 
-RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# Cartella del sito: variabile SITO, altrimenti la cartella che contiene scripts/ (così gira anche dal ramo
+# «strumenti-sito» su qualunque worktree del sito: SITO=~/365AlDia/365aldia-web python3 .../questo.py)
+RADICE = os.path.abspath(os.path.expanduser(os.environ.get("SITO") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 ESCLUSE = ("demo/app/", "ayuda/app/", "scripts/", ".git/")
 ATTRIBUTI = ("alt", "aria-label", "title", "placeholder")
 VUOTI = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}

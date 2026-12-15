@@ -10,7 +10,9 @@ import re
 import subprocess
 import sys
 
-RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# Cartella del sito: variabile SITO, altrimenti la cartella che contiene scripts/ (così gira anche dal ramo
+# «strumenti-sito» su qualunque worktree del sito: SITO=~/365AlDia/365aldia-web python3 .../questo.py)
+RADICE = os.path.abspath(os.path.expanduser(os.environ.get("SITO") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 BASE = "2228e60"
 
 # Testi nuovi approvati il 15/12/2026 (etichette delle 4 icone, variante B).

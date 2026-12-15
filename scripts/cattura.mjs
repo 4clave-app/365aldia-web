@@ -8,7 +8,11 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-const [url, uscita, ...misure] = process.argv.slice(2);
+const argv = process.argv.slice(2);
+// --js "espressione": eseguita dopo il caricamento, prima della cattura (es. aprire il menu)
+const iJs = argv.indexOf('--js');
+const jsPrima = iJs >= 0 ? argv.splice(iJs, 2)[1] : null;
+const [url, uscita, ...misure] = argv;
 if (!url || !uscita || !misure.length) { console.error('uso: URL USCITA L:A:S[:intera] ...'); process.exit(2); }
 
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
@@ -39,6 +43,15 @@ const aspetta = (ms) => new Promise((r) => setTimeout(r, ms));
 
 await cdp('Page.enable');
 await cdp('Runtime.enable');
+await cdp('Log.enable');
+// errori della console (anche le violazioni della CSP): stampati alla fine
+const errori = new Set();
+ws.addEventListener('message', (e) => {
+  const m = JSON.parse(e.data);
+  if (m.method === 'Log.entryAdded' && ['error', 'warning'].includes(m.params.entry.level)) errori.add(`${m.params.entry.level}: ${m.params.entry.text} ${m.params.entry.url || ''}`);
+  if (m.method === 'Runtime.exceptionThrown') errori.add('eccezione: ' + (m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text));
+  if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') errori.add('console.error: ' + m.params.args.map((a) => a.value ?? a.description).join(' '));
+});
 try {
   for (const misura of misure) {
     const [w, h, s, intera] = misura.split(':');
@@ -52,6 +65,10 @@ try {
     await cdp('Runtime.evaluate', { expression: 'document.fonts.ready.then(()=>1)', awaitPromise: true });
     // le immagini «lazy» si caricano solo se visibili: per la pagina intera le forziamo
     if (intera) await cdp('Runtime.evaluate', { expression: 'Promise.all([...document.images].map(i=>{i.loading="eager";return i.decode().catch(()=>0)}))', awaitPromise: true });
+    if (jsPrima) {
+      const r = await cdp('Runtime.evaluate', { expression: jsPrima, awaitPromise: true, returnByValue: true });
+      if (typeof r.result?.value === 'string' && r.result.value) console.log(`JS ${W}: ${r.result.value}`);
+    }
     await aspetta(400);
     const larg = (await cdp('Runtime.evaluate', { expression: 'document.documentElement.scrollWidth', returnByValue: true })).result.value;
     const alt = (await cdp('Runtime.evaluate', { expression: 'document.documentElement.scrollHeight', returnByValue: true })).result.value;
@@ -68,6 +85,7 @@ try {
     }
     console.log(file + (larg > W ? `  ATTENZIONE: la pagina è larga ${larg}px (scorrimento orizzontale)` : ''));
   }
+  for (const e of errori) console.log('CONSOLE ' + e);
 } finally {
   ws.close();
   chiudi();

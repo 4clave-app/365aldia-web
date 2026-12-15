@@ -8,7 +8,7 @@
 # In più: la pagina di prova del sistema grafico in /sistema-grafico/ e niente cartella scripts/.
 # Uso: scripts/anteprima.sh [CARTELLA]   (predefinita ~/365AlDia/Documenti/restyling/anteprima)
 set -euo pipefail
-RADICE="$(cd "$(dirname "$0")/.." && pwd)"
+RADICE="${SITO:-$(cd "$(dirname "$0")/.." && pwd)}"  # SITO=<worktree del sito> per usarlo dal ramo strumenti-sito
 DEST="${1:-$HOME/365AlDia/Documenti/restyling/anteprima}"
 case "$DEST" in */anteprima) ;; *) echo "la cartella deve finire con /anteprima: $DEST" >&2; exit 2;; esac
 TMP="$(mktemp -d "${TMPDIR:-/tmp}/anteprima.XXXXXX")"
@@ -18,8 +18,9 @@ git -C "$RADICE" archive --format=tar HEAD | tar -x -C "$TMP"
 COMMIT="$(git -C "$RADICE" rev-parse --short=8 HEAD)"
 rm -f "$TMP/CNAME"
 mkdir -p "$TMP/sistema-grafico"
-cp "$TMP/scripts/anteprima/sistema-grafico.html" "$TMP/sistema-grafico/index.html"
-cp "$TMP/scripts/anteprima/sistema-grafico.css" "$TMP/sistema-grafico/sistema-grafico.css"
+QUI="$(cd "$(dirname "$0")" && pwd)"
+cp "$QUI/anteprima/sistema-grafico.html" "$TMP/sistema-grafico/index.html"
+cp "$QUI/anteprima/sistema-grafico.css" "$TMP/sistema-grafico/sistema-grafico.css"
 rm -rf "$TMP/scripts"
 printf 'User-agent: *\nDisallow: /\n' > "$TMP/robots.txt"
 
