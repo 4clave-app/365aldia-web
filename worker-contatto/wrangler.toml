@@ -1,0 +1,27 @@
+# 365AlDia — Worker del modulo di contatto. NESSUN segreto qui:
+# TURNSTILE_SECRET e BREVO_API_KEY si caricano con «wrangler secret put» (vedi README.md).
+name = "contatto"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# Niente log dei contenuti: osservabilità e log delle richieste spenti.
+[observability]
+enabled = false
+
+[vars]
+ALLOWED_ORIGIN = "https://365aldia.com"
+TURNSTILE_HOSTNAME = "365aldia.com"
+MAIL_TO = "soporte@365aldia.com"
+MAIL_FROM = "web@365aldia.com"
+MAIL_FROM_NAME = "365AlDia · sito web"
+
+# Limite di frequenza di Cloudflare (contatori in memoria, niente archivio):
+# 3 richieste ogni 60 secondi per impronta dell'IP. Il Worker ha anche un limite suo (5 ogni 10 minuti).
+[[ratelimits]]
+name = "LIMITE"
+namespace_id = "3651"
+
+  [ratelimits.simple]
+  limit = 3
+  period = 60

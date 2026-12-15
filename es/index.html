@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light only">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'sha256-KveMmHijRXNGDedYa/7BQk4WD+bjb9QNE2tGDxDKCUY='; img-src 'self'; font-src 'self'; media-src 'self'; frame-src 'self' https://365aldia.com; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'sha256-AFO0AqzD40fHarDpxrR5aIekzqQb9XU1VNfbB8OZyb0='; img-src 'self'; font-src 'self'; media-src 'self'; frame-src 'self' https://365aldia.com https://challenges.cloudflare.com; connect-src 'self' https://cloudflareinsights.com https://contatto.365aldia.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>365AlDia · Tus licencias, permisos y vencimientos, siempre al día</title>
 <meta name="description" content="Para profesionales, empresas y familias: guarda tus licencias, colegiatura, seguros, permisos y documentos. 365AlDia te avisa antes de que venzan. Gratis para empezar, en Android y iPhone.">
@@ -407,10 +407,46 @@ details[id]{scroll-margin-top:90px}
 }
 @media (min-width:960px) and (max-width:1199px){.aviso-1{left:-20px}}
 @media (min-width:960px) and (max-width:1439px){.hero .env{grid-template-columns:minmax(0,1fr) 470px;gap:24px;padding:0 32px 0 48px}h1{font-size:min(5.25rem,5.8vw)}.tavolo{width:470px;height:590px}.scala{transform:scale(.78)}.tavolo .postit{left:6px}}
-.menu-movil[open] nav{max-height:calc(100vh - 90px);max-height:calc(100dvh - 90px);overflow-y:auto;overscroll-behavior:contain}@media (max-height:500px){.menu-movil nav a{padding:8px 14px}}</style>
+.menu-movil[open] nav{max-height:calc(100vh - 90px);max-height:calc(100dvh - 90px);overflow-y:auto;overscroll-behavior:contain}@media (max-height:500px){.menu-movil nav a{padding:8px 14px}}
+/* ---------- modulo di contatto ---------- */
+.cnt-foglio{position:relative;margin-top:8px;padding:24px 20px 26px;background:var(--carta);box-shadow:var(--ombra);scroll-margin-top:84px;
+  background-image:linear-gradient(180deg,rgba(59,76,140,.08) 0 1px,transparent 1px);background-size:100% 100%}
+.cnt-foglio::before{content:"";position:absolute;top:-9px;left:28px;width:74px;height:18px;background:rgba(234,217,174,.85);transform:rotate(-3deg);box-shadow:0 1px 2px rgba(60,40,10,.15)}
+.cnt-tipo{margin:0 0 6px;font:700 .78rem/1.2 var(--macchina);letter-spacing:.14em;text-transform:uppercase;color:var(--timbro-uff)}
+.cnt-foglio h3{font-size:1.7rem}
+.cnt-intro{margin-top:8px;color:var(--inchiostro-2);font-size:.98rem}
+.cnt-senza-js{margin-top:16px;color:var(--inchiostro-2);font-size:.95rem}
+.cnt-modulo{margin-top:18px;display:grid;gap:18px}
+.cnt-campo{display:grid;gap:4px}
+.cnt-campo label{font:700 .82rem/1.3 var(--macchina);letter-spacing:.1em;text-transform:uppercase;color:var(--inchiostro-2)}
+.cnt-campo input,.cnt-campo textarea{width:100%;min-height:48px;margin:0;padding:10px 4px;border:0;border-bottom:1.5px solid rgba(28,32,48,.5);border-radius:0;background:transparent;color:var(--inchiostro);font:400 1.02rem/1.5 var(--macchina);-webkit-appearance:none;appearance:none}
+.cnt-campo textarea{min-height:150px;padding:6px 10px;resize:vertical;border:1.5px solid rgba(28,32,48,.5);background-color:#fff;
+  background-image:repeating-linear-gradient(180deg,transparent 0 calc(1.5em - 1px),rgba(59,76,140,.16) calc(1.5em - 1px) 1.5em);background-attachment:local;background-position:0 6px}
+.cnt-campo input:focus,.cnt-campo textarea:focus{border-color:var(--blu)}
+.cnt-campo [aria-invalid="true"]{border-color:var(--rosso);border-bottom-width:2.5px}
+.cnt-err{color:var(--rosso);font-size:.9rem;font-weight:700}
+.cnt-trappola{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+.cnt-verifica:empty{display:none}
+.cnt-nota{color:var(--tenue);font-size:.84rem;line-height:1.5}
+.cnt-nota a{color:var(--inchiostro-2)}
+.cnt-modulo .btn{width:100%}
+.cnt-modulo .btn[disabled]{opacity:.7;cursor:progress}
+.cnt-esito:empty{display:none}
+.cnt-esito{font-size:.95rem}
+.cnt-esito.cnt-errore{color:var(--rosso);font-weight:700;padding-left:12px;border-left:3px solid var(--rosso)}
+.cnt-ricevuta{margin-top:20px;outline-offset:6px}
+.cnt-timbro{display:inline-block;padding:4px 16px;border:3px solid var(--verde);border-radius:4px;color:var(--verde);font:800 1.5rem/1.1 var(--titolo);letter-spacing:.08em;text-transform:uppercase;transform:rotate(-5deg);mix-blend-mode:multiply}
+.cnt-ricevuta-testo{margin-top:16px;color:var(--inchiostro);overflow-wrap:anywhere}
+.cnt-ricevuta .btn{margin-top:18px}
+.faq>div:first-child{grid-area:i}.faq>.questionario{grid-area:q}.faq>.cnt-foglio{grid-area:f}
+.faq{grid-template-areas:"i" "q" "f"}
+@media (min-width:640px){.cnt-foglio{padding:30px 34px 32px}.cnt-modulo .btn{width:auto;justify-self:start}}
+@media (min-width:960px){.faq{grid-template-areas:"i q" "f q";grid-template-rows:auto 1fr;row-gap:36px}}
+</style>
 <script src="/recursos/landing.js" defer></script>
 <script src="/recursos/avvisi.js" defer></script>
 <script src="/recursos/schede.js" defer></script>
+<script src="/recursos/contatto.js" defer></script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Ir al contenido</a>
@@ -692,9 +728,30 @@ details[id]{scroll-margin-top:90px}
 <section id="preguntas" aria-labelledby="h-faq">
   <div class="env faq">
     <div><h2 id="h-faq">Lo que más nos preguntan.</h2>
-      <p class="contacto">¿Otra duda? Escríbenos a <a href="mailto:soporte@365aldia.com">soporte@365aldia.com</a>.</p>
+      <p class="contacto">¿Otra duda? <a href="#contacto">Escríbenos</a>.</p>
       <p class="contacto"><a href="/es/curso/">Curso en video</a>: un video corto para cada pantalla de la app.</p></div>
     <div class="questionario"><details open><summary>¿Necesito internet?</summary><p>No. La app funciona sin internet. Los avisos llegan igual a tu teléfono.</p></details><details><summary>¿Quién ve mis documentos?</summary><p>Solo tú y las personas que invitas. Las fotos y los archivos no pasan por nosotros. La app no vende tus datos y no tiene publicidad; esta página cuenta las visitas sin cookies.</p></details><details><summary>¿Qué pasa si pierdo el teléfono?</summary><p>Instala la app en el nuevo y entra con tu correo. Recuperas todo desde la copia en tu Google Drive.</p></details><details><summary>¿Ustedes me dicen qué permisos necesito?</summary><p>No. Tú pones tus documentos y sus fechas. La app te los recuerda. Para saber qué te piden, pregunta en tu municipio o a tu contador.</p></details><details><summary>¿Puedo compartirla con mi equipo, mi contador o mi familia?</summary><p>Sí, los invitas desde la app. Con el Plus, 1 persona que solo mira; con el Pro, todo tu equipo, y eliges qué ve cada uno. Quien recibe no paga.</p></details><details id="faq-pro-avvisi"><summary>¿Qué cambia en los avisos con el Pro?</summary><p>Con Gratis y Plus te avisa tu teléfono, incluso sin internet. Con el Pro avisamos también a tus encargados y empleados, aunque tu teléfono esté apagado, perdido o lo hayas cambiado.</p></details><details><summary>¿En qué dispositivos funciona?</summary><p>En teléfonos y tablets Android y iPhone. Entras con tu correo en cada uno y ves lo mismo.</p><p class="pronto-pc" data-proximamente><span class="pill-pronto">Próximamente</span> Usa 365AlDia también desde tu computadora.</p></details><details><summary>¿En qué países funciona?</summary><p>En toda América Latina. Llega a Europa en 2027. Los avisos llegan a las 8 de la mañana de tu hora.</p></details></div>
+    <div class="cnt-foglio" id="contacto">
+      <p class="cnt-tipo">Formulario de contacto</p>
+      <h3>Escríbenos.</h3>
+      <p class="cnt-intro">Te respondemos al correo que nos dejes.</p>
+      <p class="cnt-senza-js">Para usar el formulario necesitas JavaScript activo en el navegador.</p>
+      <form id="modulo-contatto" class="cnt-modulo" novalidate hidden aria-label="Formulario de contacto">
+        <div class="cnt-campo"><label for="cnt-nome">Nombre</label><input id="cnt-nome" name="nome" type="text" autocomplete="name" maxlength="100" required aria-describedby="cnt-nome-err"><p class="cnt-err" id="cnt-nome-err" hidden></p></div>
+        <div class="cnt-campo"><label for="cnt-email">Correo</label><input id="cnt-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" spellcheck="false" required aria-describedby="cnt-email-err"><p class="cnt-err" id="cnt-email-err" hidden></p></div>
+        <div class="cnt-campo"><label for="cnt-messaggio">Mensaje</label><textarea id="cnt-messaggio" name="messaggio" rows="6" maxlength="4000" required aria-describedby="cnt-messaggio-err"></textarea><p class="cnt-err" id="cnt-messaggio-err" hidden></p></div>
+        <div class="cnt-trappola" aria-hidden="true"><label for="cnt-sitio">No llenes este campo</label><input id="cnt-sitio" name="sitio" type="text" tabindex="-1" autocomplete="off"></div>
+        <div class="cnt-verifica"></div>
+        <p class="cnt-nota">Usamos tu nombre, correo y mensaje solo para responderte: nos llegan por correo a soporte y no quedan en el sitio. Contra los robots usamos Cloudflare Turnstile. <a href="/privacidad/">Política de Privacidad</a></p>
+        <button class="btn btn-primario" type="submit">Enviar</button>
+        <p class="cnt-esito" role="status"></p>
+      </form>
+      <div class="cnt-ricevuta" id="cnt-ricevuta" tabindex="-1" hidden>
+        <p class="cnt-timbro">Recibido</p>
+        <p class="cnt-ricevuta-testo"></p>
+        <button class="btn btn-secundario" type="button">Escribir otro mensaje</button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -707,7 +764,7 @@ details[id]{scroll-margin-top:90px}
       <a class="tienda" href="#demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.7zM14.1 5.6c.6-.8 1.1-1.8 1-2.9-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.3z"/></svg><span><small>Muy pronto en</small><b>App Store</b></span></a>
       <a class="tienda" href="#demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5l10.2 9.5L4 21.5c-.4-.2-.6-.6-.6-1.1V3.6c0-.5.2-.9.6-1.1zm11.3 10.5l2.6 2.4-11 6.2 8.4-8.6zm0-2L6.9 2.4l11 6.2-2.6 2.4zm3.8-1.7l2.4 1.4c.8.5.8 1.7 0 2.2l-2.4 1.4-2.9-2.6 2.9-2.4z"/></svg><span><small>Muy pronto en</small><b>Google Play</b></span></a>
     </div>
-    <p class="contacto">¿Dudas? Escríbenos a <a href="mailto:soporte@365aldia.com">soporte@365aldia.com</a></p>
+    <p class="contacto">¿Dudas? <a href="#contacto">Escríbenos</a></p>
   </div>
 </section>
 </main>
@@ -721,7 +778,7 @@ details[id]{scroll-margin-top:90px}
       <a href="/privacidad/">Política de Privacidad</a>
       <a href="/terminos/">Términos y Condiciones</a>
       <a href="/eliminar-cuenta/">Eliminar tu cuenta</a>
-      <a href="mailto:soporte@365aldia.com">soporte@365aldia.com</a>
+      <a href="#contacto">Escríbenos</a>
     </nav>
     <span>Sin cookies · © 2026 365AlDia</span>
   </div>
