@@ -1,0 +1,9 @@
+Strumenti del sito 365aldia.com (ramo «strumenti-sito»: GitHub Pages pubblica solo main, quindi qui non si pubblica niente).
+Vengono dal ramo «restyling» (15/12/2026). Si usano su un worktree del sito con la variabile SITO:
+  SITO=~/365AlDia/365aldia-web python3 scripts/testo-visibile.py        controllo del testo visibile (uscita vuota = ok)
+  SITO=~/365AlDia/365aldia-web python3 scripts/controlla-link.py        link delle homepage
+  SITO=~/365AlDia/365aldia-web python3 scripts/restyling-html.py        rigenera le homepage e le pagine corrette (riscrive i file!)
+  SITO=~/365AlDia/365aldia-web scripts/anteprima.sh                     cartella dell'anteprima con noindex
+  node scripts/cattura.mjs URL USCITA 390:844:2 1440:900:1[:intera]       catture con Chrome headless
+  scripts/correzioni_testi.py                                             tabella delle correzioni dei testi approvate
+  strumenti/catture-demo/                                                 catture della demo per il sito (vedi i commenti)
