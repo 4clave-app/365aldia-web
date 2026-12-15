@@ -36,7 +36,9 @@ for cartella, _, file in os.walk(radice):
         s = open(p, encoding="utf-8").read()
         s = re.sub(r'[ \t]*<script[^>]*static\.cloudflareinsights\.com/beacon[^>]*></script>\n?', "", s)
         if META not in s:
-            s, k = re.subn(r"(<head[^>]*>)", r"\1\n" + META, s, count=1, flags=re.I)
+            s, k = re.subn(r"(<meta charset=[^>]*>)", r"\1\n" + META, s, count=1, flags=re.I)
+            if k != 1:
+                s, k = re.subn(r"(<head[^>]*>)", r"\1\n" + META, s, count=1, flags=re.I)
             if k != 1:
                 sys.exit("manca <head> in " + p)
         if "cloudflareinsights.com/beacon" in s:
