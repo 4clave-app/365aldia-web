@@ -437,10 +437,9 @@ details[id]{scroll-margin-top:calc(var(--barra) + 16px)}
   .priv .env{grid-template-columns:1fr 1fr;gap:64px}
   .faq{grid-template-columns:.8fr 1.2fr;grid-template-areas:"i q" "f q";grid-template-rows:auto 1fr;gap:36px 64px}
   .pie .env{grid-template-columns:1.4fr 1fr 1fr}
-  .casi{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .casi .caso:nth-of-type(3){grid-area:1/3}.casi .caso:nth-of-type(4){grid-area:1/4}
-  .casi .panel:nth-of-type(3){grid-area:2/3}.casi .panel:nth-of-type(4){grid-area:2/4}
-  .casi .panel{margin-bottom:0}
+  .casi{column-gap:32px}
+  .caso{padding:28px 28px 0}
+  .panel{padding:16px 28px 28px;margin-bottom:32px}
 }
 @media (min-width:1280px){
   .voci{display:flex;gap:28px;margin:0 auto;padding:0 24px}
