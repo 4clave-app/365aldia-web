@@ -219,6 +219,10 @@ r("en", "Alerts on your phone", "Reminders on your phone", "B8", volte=3)
 r("en", "What changes in alerts with Pro?", "What changes in reminders with Pro?", "B8")
 r("en", "With Free and Plus, your phone alerts you, even offline. With Pro, we also alert your managers",
   "With Free and Plus, your phone reminds you, even offline. With Pro, we also remind your managers", "B8")
+r("en", "Alerts arrive at 8 a.m. your local time.", "Reminders arrive at 8 a.m. your local time.", "B8")
+for v, n in [("Choose which due dates you track", "Choose which deadlines you track"), ("Add a due date", "Add a deadline"),
+             ("Renew a due date", "Renew a deadline")]:
+    r("en/curso/index.html", v, n, "B8")
 r("en", "Coming soon to App Store", "Coming soon to the App Store", "B9",
   html=("<small>Coming soon to</small><b>App Store", "<small>Coming soon to the</small><b>App Store"))
 r("it", "Libretto sanitario · Anna Rizzo", "Attestato HACCP · Anna Rizzo", "B10")
