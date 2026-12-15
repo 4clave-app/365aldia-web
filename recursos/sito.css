@@ -379,7 +379,7 @@ details[id]{scroll-margin-top:calc(var(--barra) + 16px)}
   .hero-schermi{max-width:520px;gap:20px}
   .nota-hero{font-size:.9375rem;max-width:720px;margin-left:0;margin-right:0}
   .carte{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .precios{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .precios{max-width:600px}
   .sp-tuo{grid-template-columns:1fr auto 1fr;align-items:center}
   .sp-lato{transform:none}
   .sp-noi{max-width:420px}
@@ -427,7 +427,7 @@ details[id]{scroll-margin-top:calc(var(--barra) + 16px)}
   .aviso-1{left:-64px}
   .carte{grid-template-columns:repeat(3,minmax(0,1fr))}
   .salti{display:none}
-  .precios{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+  .precios{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;max-width:none}
   .passo{padding:28px}
   .av-linea{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
   .av-tappa{grid-template-columns:1fr;justify-items:start;gap:12px;padding:24px}
