@@ -254,6 +254,21 @@ r("it", "In tutta l'America Latina. In arrivo in Europa nel 2027.", "Nei paesi d
 r("es", "En toda América Latina. Llega a Europa en 2027.", "En los países de Centroamérica y Sudamérica. Pronto en más países.", "M2", chi="Stefano 15/12")
 r("en", "All of Latin America. Coming to Europe in 2027.", "Across Central and South America. More countries coming soon.", "M2", chi="Stefano 15/12")
 
+# ---- A2: offerta di lancio (decisione di Stefano 15/12)
+for l, eti, v, n in [
+    ("it", "Offerta di lancio",
+     " · fino al 31 marzo 2027, una delle due: Pro gratis per 14 giorni, senza pagare niente, oppure −30% per tutto il primo anno se ti abboni subito (Plus o Pro).",
+     ", fino al 31 marzo 2027: prova il Pro 14 giorni gratis e poi decidi. Oppure abbonati senza la prova e paghi il 30% in meno per tutto il primo anno di Plus o Pro. Poi, prezzi normali."),
+    ("es", "Oferta de lanzamiento",
+     " · hasta el 31 de marzo de 2027, una de las dos: el Pro gratis 14 días, sin pagar nada, o 30 % menos durante todo el primer año si te suscribes ya (Plus o Pro).",
+     ", hasta el 31 de marzo de 2027: prueba el Pro 14 días gratis y luego decides. O suscríbete sin la prueba y paga un 30 % menos todo el primer año del Plus o del Pro. Después, precios normales."),
+    ("en", "Launch offer",
+     " · until March 31, 2027, one of the two: Pro free for 14 days, without paying anything, or −30% for your whole first year if you subscribe now (Plus or Pro).",
+     ", until March 31, 2027: try Pro free for 14 days, then decide. Or subscribe without the trial and pay 30% less for your whole first year of Plus or Pro. After that, regular prices."),
+]:
+    r(l, eti + v, eti + n, "A2", chi="Stefano 15/12",
+      html=("<p><b>%s</b>%s</p>" % (eti, v), "<p><b>%s</b>%s</p>" % (eti, n)))
+
 CORREZIONI = _R
 
 
