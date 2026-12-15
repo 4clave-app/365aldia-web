@@ -71,6 +71,10 @@ def trasforma(s, lingua):
                     r'<details class="menu-movil"><summary><span class="sr">\1</span>'
                     + svg(ICO["tre"], "tre") + svg(ICO["x"], "x") + '</summary>')
 
+    # ---- logo: l'icona dell'app (quadrata, angoli arrotondati) al posto di cerchio e scritta (approvato 15/12/2026)
+    s = sostituisci(s, r'(<a class="marca" href="[^"]*" aria-label="[^"]*">)<svg viewBox="0 0 30 30".*?</svg>365AlDia</a>',
+                    r'\1<img src="/recursos/img/icono-64.png" srcset="/recursos/img/icono-64.png 1x, /recursos/img/icono-128.png 2x" width="40" height="40" alt="365AlDia"></a>', n=2)
+
     # ---- prima schermata
     s = sostituisci(s, r'<section class="hero"', '<section class="hero alterna"')
     s = sostituisci(s, r'(<span class="data">[^<]*)<svg.*?</svg>(</span>)', r"\1\2")
@@ -123,6 +127,9 @@ def trasforma(s, lingua):
     for ico in ["telefono", "nuvola"]:
         s = sostituisci(s, r'<div class="sp-box"><b>', '<div class="sp-box"><span class="ico-nodo" aria-hidden="true">%s</span><b>' % svg(ICO[ico]))
     s = sostituisci(s, r'<div class="sp-box sp-noi"><b>', '<div class="sp-box sp-noi"><span class="ico-nodo" aria-hidden="true">%s</span><b>' % svg(ICO["scudo"]))
+
+    # ---- prezzi: il Plus con il pulsante verde (specifiche §13), il Gratis resta secondario
+    s = sostituisci(s, r'(<h3>Plus</h3>.*?)<a class="btn btn-secundario" href="#descargar">', r'\1<a class="btn btn-primario" href="#descargar">')
 
     # ---- prezzi su sfondo alterno
     s = sostituisci(s, r'<section id="precios"', '<section id="precios" class="alterna"')

@@ -27,9 +27,10 @@ ATTRIBUTI = ("alt", "aria-label", "title", "placeholder")
 VUOTI = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 
 # ---------------------------------------------------------------------------------------------
-# ECCEZIONI APPROVATE: (pagina, "testo prima", "testo dopo", data, chi, motivo).
-# «testo prima» deve comparire UNA volta sola nel testo di prima della pagina (parole separate da
-# uno spazio, ogni tag separa); se non c'è o c'è più volte, il controllo fallisce.
+# ECCEZIONI APPROVATE: (pagina, "testo prima", "testo dopo", data, chi, motivo[, tipo, volte]).
+# tipo «testo» (predefinito): parole separate da uno spazio, ogni tag separa.
+# tipo «attributi»: righe «nome=valore» separate da \n.
+# «testo prima» deve comparire esattamente «volte» volte (predefinito 1), se no il controllo fallisce.
 # ---------------------------------------------------------------------------------------------
 _ILLUSTRAZIONE = {
     "it": "POLIZZA N. 7730/B Assicurazione R.C. Ufficio attività produttive Licenza di esercizio N. 0365 / 2024 Titolare Trattoria da Lucia s.r.l. Attività Somministrazione alimenti Rilasciata 30/06/2024 Valida fino al 30/06/2027 Il responsabile UFFICIO ATTIVITÀ PRODUTTIVE ★ VISTO ★ VISTO 2024 Promemoria ✓ 31/05 · 30 giorni ☐ 23/06 · 7 giorni ☐ 30/06 · oggi",
@@ -38,6 +39,8 @@ _ILLUSTRAZIONE = {
 }
 _TIMBRO = {"it": "AVVISATO 30 GIORNI PRIMA 365ALDIA", "es": "AVISADO 30 DÍAS ANTES 365ALDIA", "en": "ALERTED 30 DAYS BEFORE 365ALDIA"}
 _SALTA = {"it": "Vai al contenuto", "es": "Ir al contenido", "en": "Skip to content"}
+_DUBBI = {"it": "Dubbi? Scrivici", "es": "¿Dudas? Escríbenos", "en": "Questions? Write to us"}
+_INIZIO = {"it": "aria-label=365AlDia, inizio", "es": "aria-label=365AlDia, inicio", "en": "aria-label=365AlDia, home"}
 _PRONTO = {"it": "Presto disponibile Menu", "es": "Muy pronto Menú", "en": "Coming soon Menu"}
 _NOTA = {
     "it": ("Per professionisti, attività e famiglie. Gratis per iniziare, senza carta di credito, su Android e iPhone. Funziona senza internet.",
@@ -57,6 +60,12 @@ for _l in ("it", "es", "en"):
     ECCEZIONI += [
         (_p, _SALTA[_l] + " " + _TIMBRO[_l], _SALTA[_l], "15/12/2026", "assistente",
          "via il timbro rosso decorativo (sprite SVG, nascosto ai lettori di schermo)"),
+        (_p, _SALTA[_l] + " 365AlDia", _SALTA[_l], "15/12/2026", "assistente",
+         "logo: l'icona dell'app al posto di cerchio e scritta nell'header, come nella bozza (alt «365AlDia»)"),
+        (_p, _DUBBI[_l] + " 365AlDia", _DUBBI[_l], "15/12/2026", "assistente",
+         "logo: l'icona dell'app al posto di cerchio e scritta nel footer (alt «365AlDia»)"),
+        (_p, _INIZIO[_l], _INIZIO[_l] + "\nalt=365AlDia", "15/12/2026", "assistente",
+         "logo: alt dell'icona dell'app uguale al nome di oggi, header e footer", "attributi", 2),
         (_p, _PRONTO[_l], _PRONTO[_l].replace(" Men", " Demo Men"), "15/12/2026", "assistente",
          "pulsante verde «Demo» nell'header, uguale nelle tre lingue"),
         (_p, _NOTA[_l][0] + " " + _ILLUSTRAZIONE[_l], _NOTA[_l][1], "15/12/2026", "assistente",
@@ -149,8 +158,9 @@ def confronta(nome, prima, dopo, uscita):
 
 def main():
     if "--eccezioni" in sys.argv:
-        for p, a, b, data, chi, motivo in ECCEZIONI:
-            print("%s · %s · %s: %s\n    - %s\n    + %s" % (p, data, chi, motivo, a, b or "(niente)"))
+        for ecc in ECCEZIONI:
+            p, a, b, data, chi, motivo = ecc[:6]
+            print("%s · %s · %s: %s\n    - %s\n    + %s" % (p, data, chi, motivo, a.replace("\n", " | "), b.replace("\n", " | ") or "(niente)"))
         return
     commit = next((x for x in sys.argv[1:] if not x.startswith("-")), "2228e60")
     uscita = []
@@ -162,14 +172,22 @@ def main():
             nuovo = f.read()
         tv, av = estrai(vecchio)
         tn, an = estrai(nuovo)
-        for pag, a, b, data, chi, motivo in ECCEZIONI:
+        av = "\n".join(av)
+        for ecc in ECCEZIONI:
+            pag, a, b = ecc[:3]
+            tipo = ecc[6] if len(ecc) > 6 else "testo"
+            volte = ecc[7] if len(ecc) > 7 else 1
             if pag != p:
                 continue
-            n = tv.count(a)
-            if n != 1:
-                uscita.append("%s  [eccezione non applicabile: trovata %d volte] %s" % (p, n, a[:70]))
+            n = (tv if tipo == "testo" else av).count(a)
+            if n != volte:
+                uscita.append("%s  [eccezione non applicabile: trovata %d volte invece di %d] %s" % (p, n, volte, a[:70]))
                 continue
-            tv = tv.replace(a, b)
+            if tipo == "testo":
+                tv = tv.replace(a, b)
+            else:
+                av = av.replace(a, b)
+        av = av.split("\n") if av else []
         confronta(p + " (testo)", tv.split(), tn.split(), uscita)
         confronta(p + " (attributi)", av, an, uscita)
     r = subprocess.run(["git", "-C", RADICE, "ls-tree", "-r", "--name-only", commit], capture_output=True, text=True)
