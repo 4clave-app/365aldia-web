@@ -243,6 +243,12 @@ for pag, v, n in [("it/curso/index.html", "In questa pagina", "Nel sito"), ("es/
                   ("en/curso/index.html", "On this page", "On the site")]:
     r(pag, "", "", "B14", attr=[("aria-label=" + v, "aria-label=" + n)], html=('aria-label="%s"' % v, 'aria-label="%s"' % n))
 
+# ---- intestazioni dei corsi: «Demo» verso la demo, come nell'header della homepage (decisione dell'assistente 15/12)
+for l, v, men in [("it", "Presto disponibile", "Menu"), ("es", "Muy pronto", "Menú"), ("en", "Coming soon", "Menu")]:
+    r("%s/curso/index.html" % l, "ES EN IT %s %s" % (v, men), "ES EN IT Demo %s" % men, "A10 (corsi)",
+      html=('<a class="btn btn-primario btn-chico" href="/%s/#descargar">%s</a>' % (l, v),
+            '<a class="btn btn-primario btn-chico" href="/%s/#demo">Demo</a>' % l))
+
 CORREZIONI = _R
 
 
