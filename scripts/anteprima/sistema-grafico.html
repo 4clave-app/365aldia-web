@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>365AlDia · Sistema grafico (prova del restyling)</title>
+<link rel="preload" href="/recursos/fuentes/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/recursos/sito.css">
+<link rel="stylesheet" href="/sistema-grafico/sistema-grafico.css">
+</head>
+<body>
+<header class="barra">
+  <div class="env">
+    <a class="marca" href="/it/"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#C62B1F" stroke-width="2.4"/><path d="M9 15.5l4 4 8-9" fill="none" stroke="#079455" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>365AlDia</a>
+    <span class="sg-etichetta">Sistema grafico · prova del restyling, 15/12/2026</span>
+  </div>
+</header>
+<main>
+<section>
+  <div class="env">
+    <div class="cabeza"><h2>Sistema grafico</h2><p>Pagina di prova, solo per Stefano: non fa parte del sito. Palette del logo, Inter servito dal nostro sito, pulsanti, card, icone e spaziature usati in tutta la homepage.</p></div>
+
+    <h3 class="sg-tit">1. Palette</h3>
+    <ul class="sg-palette">
+      <li><span class="sg-c c-blu"></span><b>Blu istituzionale</b><code>#193C8E</code><small>Titoli, menu, icone, link, pulsante secondario. Bianco su blu 10,1:1</small></li>
+      <li><span class="sg-c c-verde"></span><b>Verde istituzionale</b><code>#418957</code><small>Icone, dettagli, testo grande («31 maggio»). Sul bianco 4,25:1: va bene solo per testo grande e grafica</small></li>
+      <li><span class="sg-c c-verde-azione"></span><b>Verde dei pulsanti</b><code>#3B8051</code><small>Sfondo del pulsante principale. Bianco su questo verde 4,78:1 (AA)</small></li>
+      <li><span class="sg-c c-verde-hover"></span><b>Verde al passaggio</b><code>#2F6B42</code><small>Pulsante principale al passaggio del mouse. 6,36:1</small></li>
+      <li><span class="sg-c c-verde-testo"></span><b>Verde dei link</b><code>#367A4C</code><small>Link verdi e testo verde piccolo. 5,19:1 sul bianco, 4,79:1 sull'azzurro</small></li>
+      <li><span class="sg-c c-bianco"></span><b>Bianco</b><code>#FFFFFF</code><small>Sfondo dominante, card</small></li>
+      <li><span class="sg-c c-azzurro"></span><b>Azzurro chiarissimo</b><code>#F2F6FC</code><small>Sezioni alternate, riquadro della demo</small></li>
+      <li><span class="sg-c c-verdino"></span><b>Verde chiarissimo</b><code>#F0F6F1</code><small>Piccole superfici positive, conferme</small></li>
+      <li><span class="sg-c c-bordo"></span><b>Grigio chiaro</b><code>#E5EAF1</code><small>Bordi e divisori</small></li>
+      <li><span class="sg-c c-grigio"></span><b>Grigio scuro</b><code>#596579</code><small>Testi secondari. 5,9:1 sul bianco, 5,44:1 sull'azzurro</small></li>
+      <li><span class="sg-c c-testo"></span><b>Blu scuro</b><code>#172B4D</code><small>Testi. 14,1:1 sul bianco</small></li>
+    </ul>
+
+    <h3 class="sg-tit">2. Tipografia: Inter</h3>
+    <div class="sg-tipo">
+      <p class="sg-meta">Titolo della prima schermata · 700 · 56 px desktop, 34-37 px telefono</p>
+      <h1>La licenza scade il 30 giugno. Tu lo sai dal <span class="verde">31&nbsp;maggio</span>.</h1>
+      <p class="sg-meta">Titolo di sezione · 700 · 36 px desktop, 28 px telefono</p>
+      <h2>Mai più un permesso scaduto a sorpresa.</h2>
+      <p class="sg-meta">Titolo di card · 600 · 21-22 px</p>
+      <h3>Abilitazione e assicurazioni, sempre valide.</h3>
+      <p class="sg-meta">Testo introduttivo · 400 · 18-20 px</p>
+      <p class="sg-intro">Ti avvisiamo prima che scadano permessi, licenze e assicurazioni: 30 giorni prima, 7 giorni prima e il giorno stesso.</p>
+      <p class="sg-meta">Testo · 400 · 16 px · secondario in grigio scuro</p>
+      <p>La demo è l'app vera, con dati inventati.</p>
+      <p class="sg-secondario">Prezzi in dollari (USD). Lo store ti mostra il prezzo del tuo paese.</p>
+      <p class="sg-meta">Menu e pulsanti · 500 · 15-16 px</p>
+      <p class="sg-menu"><span>Scadenze</span><span>Documenti</span><span>Privacy</span><span>Prezzi</span><span>Domande</span><span>Video</span></p>
+      <p class="sg-meta">Pesi</p>
+      <p class="sg-pesi"><span class="w400">Inter 400</span><span class="w500">Inter 500</span><span class="w600">Inter 600</span><span class="w700">Inter 700</span></p>
+    </div>
+
+    <h3 class="sg-tit">3. Pulsanti e stati</h3>
+    <div class="sg-riga">
+      <a class="btn btn-primario" href="#p">Provala qui, senza installare <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn btn-primario sg-hover" href="#p">Al passaggio</a>
+      <a class="btn btn-primario sg-focus" href="#p">Con il fuoco della tastiera</a>
+      <button class="btn btn-primario" type="button" disabled>Disattivato</button>
+    </div>
+    <div class="sg-riga">
+      <a class="btn btn-secundario" href="#p">▶ Guarda la presentazione (4 min)</a>
+      <a class="btn btn-secundario sg-hover2" href="#p">Al passaggio</a>
+      <a class="btn btn-secundario sg-focus" href="#p">Con il fuoco della tastiera</a>
+      <a class="link-verde" href="#p">Guardalo nella demo →</a>
+    </div>
+    <p class="sg-nota">Raggio a pillola come nella bozza, altezza 48-52 px, Inter 500. Niente gradienti, niente ombre pesanti. Sul telefono i due pulsanti della prima schermata occupano tutta la larghezza.</p>
+
+    <h3 class="sg-tit">4. Card e icone lineari</h3>
+    <div class="sg-card">
+      <article class="sch-panel"><div class="mini-tel"><img src="/recursos/img/guardados/lista-it.webp" width="393" height="852" alt=""></div><h3 class="sch-tit">Documenti</h3><div class="sch-corpo"><div><ul class="sch-icone"><li><span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 001 1h12a1 1 0 001-1V8"/><path d="M10 12h4"/></svg></span>Anche ciò che non scade</li></ul><p class="ver-demo"><a class="btn btn-secundario" href="#p">Guardalo nella demo</a></p></div></div></article>
+      <div class="passo"><span class="passo-num" aria-hidden="true">1</span><span class="passo-testo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/></svg><span>Metti la data una volta.</span></span></div>
+      <div class="sg-icone">
+        <span class="ico-sez"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0112 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 004 0"/><path class="v" d="M19.5 5.5L21 4M20.5 9H22M3.5 5.5L2 4M3.5 9H2"/></svg></span>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0110.5 4h3A1.5 1.5 0 0115 5.5V7M3 12.5h18"/></svg>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18h2"/></svg>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 8.8a14 14 0 0119 0M5.5 12.2a9.5 9.5 0 0113 0M8.8 15.5a5 5 0 016.4 0M3 3l18 18"/><path d="M12 19h.01"/></svg>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5h10a4 4 0 00.6-7.95A5.5 5.5 0 006.9 9.3 4.6 4.6 0 007 18.5z"/></svg>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.5-3.2 8.2-7.5 9.5-4.3-1.3-7.5-5-7.5-9.5V6z"/><path d="M9 12l2 2 4-4"/></svg>
+      </div>
+    </div>
+    <p class="sg-nota">Card bianche, bordo #E5EAF1, raggio 12 px, margini interni 20-28 px, ombra minima solo dove serve. Icone: SVG disegnati da noi, tutti lineari, tratto 1,75, blu (verde solo per i dettagli positivi).</p>
+
+    <h3 class="sg-tit">5. Spaziature</h3>
+    <ul class="sg-spazi">
+      <li><span class="s8"></span>8 px · fra elementi vicini</li>
+      <li><span class="s16"></span>16 px · fra righe di una card</li>
+      <li><span class="s24"></span>24 px · fra card</li>
+      <li><span class="s32"></span>32 px · margini interni grandi</li>
+      <li><span class="s64"></span>48-64 px · fra blocchi</li>
+      <li><span class="s96"></span>96 px · fra sezioni su desktop (64 px sul telefono)</li>
+    </ul>
+  </div>
+</section>
+</main>
+</body>
+</html>

@@ -75,6 +75,7 @@ def trasforma(s, lingua):
     s = sostituisci(s, r'<section class="hero"', '<section class="hero alterna"')
     s = sostituisci(s, r'(<span class="data">[^<]*)<svg.*?</svg>(</span>)', r"\1\2")
     s = sostituisci(s, r"(31&nbsp;maggio|31&nbsp;de&nbsp;mayo|May&nbsp;31)", r'<span class="verde">\1</span>')
+    s = sostituisci(s, r'(</span>\.)<br>', r'\1 <br>')  # spazio prima dell'a capo: sul telefono il <br> non c'è
     s = sostituisci(s, r'<a class="link-video" href="#presentazione">',
                     '<a class="btn btn-secundario link-video" href="#presentazione">')
     nota = ''.join('<span>%s%s</span>' % (svg(ICO[i]), t)
