@@ -5,8 +5,8 @@
   'use strict';
 
   // DA SOSTITUIRE al deploy (vedi NOTE.md): URL del Worker e chiave pubblica del widget Turnstile.
-  var ENDPOINT = 'https://contatto.365aldia.workers.dev/';
-  var SITEKEY = 'SITEKEY_TURNSTILE_DA_INSERIRE';
+  var ENDPOINT = 'https://contatto.365aldia-worker-contatto.workers.dev/';
+  var SITEKEY = '0x4AAAAAAGwxfEr6KCAbUQG9';
   var TURNSTILE_JS = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 
   var TESTI = {
