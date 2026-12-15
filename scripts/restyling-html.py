@@ -157,13 +157,35 @@ def trasforma(s, lingua):
     return s
 
 
+def correggi_testi(s, lingua):
+    """Le correzioni dei testi approvate (scripts/correzioni_testi.py): ogni frase vecchia una volta sola.
+    Nell'HTML gli apostrofi sono &#x27; e la & è &amp;: si prova la frase così com'è e poi in quella forma."""
+    import html as h
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from correzioni_testi import CORREZIONI
+    forma = lambda t: h.escape(t, quote=False).replace("'", "&#x27;")
+    for l, vecchia, nuova, data, chi, motivo in CORREZIONI:
+        if l != lingua:
+            continue
+        for v, n in ((vecchia, nuova), (forma(vecchia), forma(nuova))):
+            k = s.count(v)
+            if k > 1:
+                sys.exit("correzione %s: «%s» compare %d volte nell'HTML" % (lingua, vecchia, k))
+            if k == 1:
+                s = s.replace(v, n)
+                break
+        else:
+            sys.exit("correzione %s: «%s» non trovata nell'HTML" % (lingua, vecchia))
+    return s
+
+
 def main():
     for lingua in ("it", "es", "en"):
         percorso = "%s/index.html" % lingua
         orig = subprocess.run(["git", "-C", RADICE, "show", "%s:%s" % (BASE, percorso)],
                               capture_output=True, check=True).stdout.decode("utf-8")
         with open(os.path.join(RADICE, percorso), "w", encoding="utf-8") as f:
-            f.write(trasforma(orig, lingua))
+            f.write(correggi_testi(trasforma(orig, lingua), lingua))
         print("scritto", percorso)
 
 

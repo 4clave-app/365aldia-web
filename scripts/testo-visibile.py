@@ -205,6 +205,10 @@ def confronta(nome, prima, dopo, uscita):
 
 def main():
     if "--eccezioni" in sys.argv:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from correzioni_testi import CORREZIONI
+        for l, vecchia, nuova, data, chi, motivo in CORREZIONI:
+            print("%s/index.html · %s · %s: correzione del testo (%s)\n    - %s\n    + %s" % (l, data, chi, motivo, vecchia, nuova))
         print("it/es/en index.html · 15/12/2026 · assistente: invito finale, il pulsante verde della prima schermata ripetuto (§16)")
         print("it/es/en index.html · 15/12/2026 · assistente (proposta del revisore): «Cosa devi tenere in regola?», "
               "ogni etichetta del caso subito prima del suo blocco (stesse parole, altro ordine; calcolato dalla pagina di prima)")
@@ -233,6 +237,18 @@ def main():
                 uscita.append("%s  [eccezione «pulsante dell'invito finale» non applicabile]" % p)
             else:
                 tv = tv.replace(r[0], r[1])
+        lingua = p.split("/")[0]
+        if p in ("it/index.html", "es/index.html", "en/index.html"):
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            from correzioni_testi import CORREZIONI
+            for l, vecchia, nuova, data, chi, motivo in CORREZIONI:
+                if l != lingua:
+                    continue
+                v, n_ = " ".join(vecchia.split()), " ".join(nuova.split())
+                if tv.count(v) != 1:
+                    uscita.append("%s  [correzione non applicabile: «%s» trovata %d volte]" % (p, v[:60], tv.count(v)))
+                else:
+                    tv = tv.replace(v, n_)
         av = "\n".join(av)
         for ecc in ECCEZIONI:
             pag, a, b = ecc[:3]
