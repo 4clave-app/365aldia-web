@@ -368,6 +368,7 @@ details[id]{scroll-margin-top:calc(var(--barra) + 16px)}
 
 /* ---------- tablet ---------- */
 @media (max-width:379px){.barra .env{gap:4px}.barra .marca{padding-right:10px}}
+@media (max-width:419px){.azione{padding:0}.azione .btn{white-space:normal;padding:8px 16px;font-size:1rem}}
 @media (min-width:640px){
   :root{--lato:32px}
   .azione{display:flex;flex-wrap:wrap;justify-content:flex-start;padding:0}
