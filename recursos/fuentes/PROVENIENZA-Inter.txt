@@ -1,0 +1,6 @@
+Inter 4.1 (font variabile, pesi 100-900), usato dal sito con i pesi 400, 500, 600 e 700.
+Fonte ufficiale: https://github.com/rsms/inter/releases/tag/v4.1
+Archivio: Inter-4.1.zip, SHA-256 9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e
+File copiato senza modifiche: web/InterVariable.woff2, SHA-256 693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3
+Licenza: SIL Open Font License 1.1 (OFL-Inter.txt, copiata da LICENSE.txt dello stesso archivio), nessun Reserved Font Name.
+Servito dal nostro sito (/recursos/fuentes/), mai da Google Fonts o altri CDN. Scaricato il 15/12/2026.
