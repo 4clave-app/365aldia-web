@@ -16,6 +16,7 @@ Uso:  python3 scripts/testo-visibile.py [COMMIT_PRIMA]      (predefinito 2228e60
 Uscita vuota e codice 0 = testo identico (a parte le eccezioni approvate). Codice 1 = differenze.
 """
 import difflib
+import re
 import os
 import subprocess
 import sys
@@ -206,10 +207,10 @@ def confronta(nome, prima, dopo, uscita):
 def main():
     if "--eccezioni" in sys.argv:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-        from correzioni_testi import controlla
-        CORREZIONI = controlla()
-        for l, vecchia, nuova, data, chi, motivo in CORREZIONI:
-            print("%s/index.html · %s · %s: correzione del testo (%s)\n    - %s\n    + %s" % (l, data, chi, motivo, vecchia, nuova))
+        import correzioni_testi
+        for c in correzioni_testi.controlla():
+            print("%s · %s · %s: correzione %s\n    - %s\n    + %s%s" % (correzioni_testi.pagina(c), c["data"], c["chi"], c["rif"],
+                  c["vecchio"], c["nuovo"], "".join("\n    attributo: %s → %s" % x for x in c["attr"])))
         print("it/es/en index.html · 15/12/2026 · assistente: invito finale, il pulsante verde della prima schermata ripetuto (§16)")
         print("it/es/en index.html · 15/12/2026 · assistente (proposta del revisore): «Cosa devi tenere in regola?», "
               "ogni etichetta del caso subito prima del suo blocco (stesse parole, altro ordine; calcolato dalla pagina di prima)")
@@ -218,6 +219,9 @@ def main():
             print("%s · %s · %s: %s\n    - %s\n    + %s" % (p, data, chi, motivo, a.replace("\n", " | "), b.replace("\n", " | ") or "(niente)"))
         return
     commit = next((x for x in sys.argv[1:] if not x.startswith("-")), "2228e60")
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import correzioni_testi
+    correzioni, pagina_corr = correzioni_testi.controlla(), correzioni_testi.pagina
     uscita = []
     for p in pagine():
         vecchio = git_show(commit, p)
@@ -238,19 +242,6 @@ def main():
                 uscita.append("%s  [eccezione «pulsante dell'invito finale» non applicabile]" % p)
             else:
                 tv = tv.replace(r[0], r[1])
-        lingua = p.split("/")[0]
-        if p in ("it/index.html", "es/index.html", "en/index.html"):
-            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-            from correzioni_testi import controlla
-            CORREZIONI = controlla()
-            for l, vecchia, nuova, data, chi, motivo in CORREZIONI:
-                if l != lingua:
-                    continue
-                v, n_ = " ".join(vecchia.split()), " ".join(nuova.split())
-                if tv.count(v) != 1:
-                    uscita.append("%s  [correzione non applicabile: «%s» trovata %d volte]" % (p, v[:60], tv.count(v)))
-                else:
-                    tv = tv.replace(v, n_)
         av = "\n".join(av)
         for ecc in ECCEZIONI:
             pag, a, b = ecc[:3]
@@ -266,6 +257,33 @@ def main():
                 tv = tv.replace(a, b)
             else:
                 av = av.replace(a, b)
+        # correzioni dei testi approvate (scripts/correzioni_testi.py), dopo le eccezioni del restyling
+        for c in correzioni:
+            if pagina_corr(c) != p:
+                continue
+            vv = c["vecchio"] if isinstance(c["vecchio"], list) else [c["vecchio"]]
+            nn = c["nuovo"] if isinstance(c["nuovo"], list) else [c["nuovo"]]
+            for v, n_ in zip(vv, nn):
+                if not v:
+                    continue
+                v, n_ = " ".join(v.split()), " ".join(n_.split())
+                volte = 1 if isinstance(c["vecchio"], list) else c["volte"]
+                # gli spazi non contano (un tag fra «video» e «:» separa le parole): fra un carattere e l'altro
+                # può esserci uno spazio o no
+                modello = re.compile(r"\s?".join(re.escape(ch) for ch in v.replace(" ", "")))
+                trovate = len(modello.findall(tv))
+                if trovate != volte:
+                    uscita.append("%s  [correzione %s non applicabile: «%s» trovata %d volte invece di %d]" % (p, c["rif"], v[:60], trovate, volte))
+                else:
+                    tv = modello.sub(lambda m: n_, tv)
+            for a_v, a_n in c["attr"]:
+                righe = av.split("\n")
+                if righe.count(a_v) != 1:
+                    uscita.append("%s  [correzione %s non applicabile all'attributo «%s»]" % (p, c["rif"], a_v[:60]))
+                    continue
+                k = righe.index(a_v)
+                righe[k:k + 1] = [a_n] if a_n else []
+                av = "\n".join(righe)
         av = av.split("\n") if av else []
         confronta(p + " (testo)", tv.split(), tn.split(), uscita)
         confronta(p + " (attributi)", av, an, uscita)

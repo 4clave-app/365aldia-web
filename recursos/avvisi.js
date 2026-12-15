@@ -5,7 +5,7 @@
 
   var TESTI = {
     it: {
-      cosa: 'Il permesso di agibilità',
+      cosa: 'Il certificato antincendio',
       tra: function (n) { return 'scade tra ' + n + ' giorni'; },
       oggi: 'scade oggi',
       da: function (n) { return 'è scaduto da ' + n + ' giorni'; },

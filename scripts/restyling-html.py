@@ -157,26 +157,38 @@ def trasforma(s, lingua):
     return s
 
 
-def correggi_testi(s, lingua):
-    """Le correzioni dei testi approvate (scripts/correzioni_testi.py): ogni frase vecchia una volta sola.
-    Nell'HTML gli apostrofi sono &#x27; e la & è &amp;: si prova la frase così com'è e poi in quella forma."""
-    import html as h
+def carica_correzioni():
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    from correzioni_testi import controlla
-    CORREZIONI = controlla()
+    import correzioni_testi
+    return correzioni_testi.controlla(), correzioni_testi.pagina
+
+
+def correggi_testi(s, pag):
+    """Le correzioni dei testi approvate (scripts/correzioni_testi.py) per la pagina «pag».
+    Con «html» si sostituisce quel pezzo esatto; senza, la frase (com'è, oppure con &#x27; e &amp; come nell'HTML).
+    Il numero di comparse deve essere esattamente «volte», se no si ferma."""
+    import html as h
+    correzioni, pagina = carica_correzioni()
     forma = lambda t: h.escape(t, quote=False).replace("'", "&#x27;")
-    for l, vecchia, nuova, data, chi, motivo in CORREZIONI:
-        if l != lingua:
+    for c in correzioni:
+        if pagina(c) != pag:
             continue
-        for v, n in ((vecchia, nuova), (forma(vecchia), forma(nuova))):
-            k = s.count(v)
-            if k > 1:
-                sys.exit("correzione %s: «%s» compare %d volte nell'HTML" % (lingua, vecchia, k))
-            if k == 1:
-                s = s.replace(v, n)
-                break
+        if c["html"]:
+            coppie = [c["html"]]
         else:
-            sys.exit("correzione %s: «%s» non trovata nell'HTML" % (lingua, vecchia))
+            vv = c["vecchio"] if isinstance(c["vecchio"], list) else [c["vecchio"]]
+            nn = c["nuovo"] if isinstance(c["nuovo"], list) else [c["nuovo"]]
+            coppie = list(zip(vv, nn))
+        for v0, n0 in coppie:
+            for v, n in ((v0, n0), (forma(v0), forma(n0))):
+                k = s.count(v)
+                if k == c["volte"]:
+                    s = s.replace(v, n)
+                    break
+                if k > 0:
+                    sys.exit("correzione %s (%s): «%s» compare %d volte invece di %d" % (pag, c["rif"], v0[:60], k, c["volte"]))
+            else:
+                sys.exit("correzione %s (%s): «%s» non trovata nell'HTML" % (pag, c["rif"], v0[:60]))
     return s
 
 
@@ -185,7 +197,16 @@ def main():
         percorso = "%s/index.html" % lingua
         orig = subprocess.run(["git", "-C", RADICE, "show", "%s:%s" % (BASE, percorso)],
                               capture_output=True, check=True).stdout.decode("utf-8")
-        nuovo = correggi_testi(trasforma(orig, lingua), lingua)  # prima tutto il lavoro, poi la scrittura
+        nuovo = correggi_testi(trasforma(orig, lingua), percorso)  # prima tutto il lavoro, poi la scrittura
+        with open(os.path.join(RADICE, percorso), "w", encoding="utf-8") as f:
+            f.write(nuovo)
+        print("scritto", percorso)
+    # le altre pagine con correzioni dei testi: dalla versione di partenza più le correzioni
+    correzioni, pagina = carica_correzioni()
+    for percorso in sorted({pagina(c) for c in correzioni} - {"it/index.html", "es/index.html", "en/index.html"}):
+        orig = subprocess.run(["git", "-C", RADICE, "show", "%s:%s" % (BASE, percorso)],
+                              capture_output=True, check=True).stdout.decode("utf-8")
+        nuovo = correggi_testi(orig, percorso)
         with open(os.path.join(RADICE, percorso), "w", encoding="utf-8") as f:
             f.write(nuovo)
         print("scritto", percorso)

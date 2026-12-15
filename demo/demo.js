@@ -9,7 +9,7 @@
       titulo: 'Prueba 365AlDia sin instalar nada',
       lema: 'Una demo con datos inventados. Lo que cambies se queda solo en este navegador.',
       pronto: 'La demo estará disponible muy pronto.',
-      nota: 'La app de verdad funciona en Android y iPhone, también sin internet.',
+      nota: 'En tu teléfono, la app funciona en Android y iPhone, también sin internet.',
       privacidad: 'Política de Privacidad',
       terminos: 'Términos y Condiciones',
       pagina: 'Demo de 365AlDia — 365AlDia'
@@ -18,7 +18,7 @@
       titulo: 'Prova 365AlDia senza installare niente',
       lema: 'Una demo con dati inventati. Quello che cambi resta solo in questo browser.',
       pronto: 'La demo sarà disponibile molto presto.',
-      nota: "L'app vera funziona su Android e iPhone, anche senza internet.",
+      nota: "Sul tuo telefono, l'app funziona su Android e iPhone, anche senza internet.",
       privacidad: 'Informativa sulla privacy',
       terminos: 'Termini e condizioni',
       pagina: 'Demo di 365AlDia — 365AlDia'
@@ -27,7 +27,7 @@
       titulo: 'Try 365AlDia without installing anything',
       lema: 'A demo with made-up data. Whatever you change stays only in this browser.',
       pronto: 'The demo will be available very soon.',
-      nota: 'The real app works on Android and iPhone, even without internet.',
+      nota: 'On your phone, the app works on Android and iPhone, even without internet.',
       privacidad: 'Privacy Policy',
       terminos: 'Terms and Conditions',
       pagina: '365AlDia demo — 365AlDia'
