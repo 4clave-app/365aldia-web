@@ -249,6 +249,11 @@ for l, v, men in [("it", "Presto disponibile", "Menu"), ("es", "Muy pronto", "Me
       html=('<a class="btn btn-primario btn-chico" href="/%s/#descargar">%s</a>' % (l, v),
             '<a class="btn btn-primario btn-chico" href="/%s/#demo">Demo</a>' % l))
 
+# ---- M2: paesi (decisione di Stefano 15/12, «Centro e Sud America»)
+r("it", "In tutta l'America Latina. In arrivo in Europa nel 2027.", "Nei paesi del Centro e Sud America. Presto in altri paesi.", "M2", chi="Stefano 15/12")
+r("es", "En toda América Latina. Llega a Europa en 2027.", "En los países de Centroamérica y Sudamérica. Pronto en más países.", "M2", chi="Stefano 15/12")
+r("en", "All of Latin America. Coming to Europe in 2027.", "Across Central and South America. More countries coming soon.", "M2", chi="Stefano 15/12")
+
 CORREZIONI = _R
 
 
