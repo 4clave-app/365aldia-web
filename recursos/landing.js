@@ -111,10 +111,17 @@
   window.addEventListener('hashchange', function () { apriDomanda(decodeURIComponent(location.hash.slice(1))); });
   if (location.hash) apriDomanda(decodeURIComponent(location.hash.slice(1)));
 
-  // 4e. Menu del telefono: si chiude al tocco su una voce.
-  doc.querySelectorAll('.menu-movil').forEach(function (m) {
-    m.querySelectorAll('a').forEach(function (a) {
-      a.addEventListener('click', function () { m.open = false; });
+  // 4e. Menu del telefono e del tablet (pulsante a tre righe): apre e chiude il pannello dell'header, con voci,
+  //     lingue e pulsanti. Si chiude al tocco di un link dell'header e con Esc (il fuoco torna al pulsante).
+  //     Senza JavaScript il pulsante resta nascosto e le lingue restano visibili nell'header.
+  doc.querySelectorAll('.menu-btn').forEach(function (b) {
+    var barra = b.closest('.barra');
+    var apri = function (si) { barra.classList.toggle('aperto', si); b.setAttribute('aria-expanded', si ? 'true' : 'false'); };
+    b.hidden = false;
+    b.addEventListener('click', function () { apri(b.getAttribute('aria-expanded') !== 'true'); });
+    barra.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { apri(false); }); });
+    barra.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && barra.classList.contains('aperto')) { apri(false); b.focus(); }
     });
   });
 

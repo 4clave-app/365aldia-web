@@ -73,9 +73,12 @@ def trasforma(s, lingua):
     s = sostituisci(s, r'(</nav>\n    )<a class="btn btn-primario" href="#descargar">([^<]*)</a>',
                     r'\1<a class="btn btn-secundario btn-pronto" href="#descargar">\2</a>'
                     r'<a class="btn btn-primario btn-ir-demo" href="#demo">Demo</a>')
-    s = sostituisci(s, r'<details class="menu-movil"><summary>([^<]*)</summary>',
-                    r'<details class="menu-movil"><summary><span class="sr">\1</span>'
-                    + svg(ICO["tre"], "tre") + svg(ICO["x"], "x") + '</summary>')
+    # menu a tre righe: un pulsante (lo accende landing.js) e le voci subito dopo, stesso ordine del testo di prima.
+    # Aperto, il pannello dell'header mostra voci, lingue e pulsanti (decisione dell'assistente 15/12/2026, §18.1).
+    s = sostituisci(s, r'<details class="menu-movil"><summary>([^<]*)</summary><nav aria-label="([^"]*)">(.*?)</nav></details>',
+                    lambda m: '<button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-voci" hidden>'
+                    '<span class="sr">%s</span>%s%s</button><nav class="menu-voci" id="menu-voci" aria-label="%s">%s</nav>'
+                    % (m.group(1), svg(ICO["tre"], "tre"), svg(ICO["x"], "x"), m.group(2), m.group(3)))
 
     # ---- logo: l'icona dell'app (quadrata, angoli arrotondati) al posto di cerchio e scritta (approvato 15/12/2026)
     s = sostituisci(s, r'(<a class="marca" href="[^"]*" aria-label="[^"]*">)<svg viewBox="0 0 30 30".*?</svg>365AlDia</a>',
@@ -129,7 +132,7 @@ def trasforma(s, lingua):
     s = sostituisci(s, r'<div class="env chi">\n    <div>', '<div class="env">\n    <div class="chi-cabeza">')
     s = sostituisci(s, r'\n      <div class="scegli" role="tablist" aria-label="([^"]*)" hidden>(.*?)</div>\n    </div>\n    <div>', casi)
     s = sostituisci(s, r'(<div class="panel" id="panel-\d") role="tabpanel"', r'\1 role="group"', n=4)
-    for k in range(4):  # ogni etichetta subito prima del suo blocco (revisore 15/12/2026, da confermare: stesso testo, altro ordine)
+    for k in range(4):  # ogni etichetta subito prima del suo blocco (approvato dall'assistente il 15/12/2026: stesso testo, altro ordine)
         s = sostituisci(s, r'(\n    )(<div class="panel" id="panel-%d")' % k, lambda m, k=k: m.group(1) + casi.etichette[k] + m.group(1) + m.group(2))
     s = sostituisci(s, r'<section id="para-quien"', '<section id="para-quien" class="alterna"')
 
@@ -147,6 +150,10 @@ def trasforma(s, lingua):
     # ---- invito finale: via il timbro rosso (approvato 15/12/2026)
     s = sostituisci(s, r'    <div class="timbro" aria-hidden="true"><svg viewBox="0 0 330 150"><use href="#s-timbro"/></svg></div>\n', "")
     s = sostituisci(s, r'<section class="cierre"', '<section class="cierre alterna"')
+    # invito finale: il pulsante verde della prima schermata, ripetuto (decisione dell'assistente 15/12/2026, §16)
+    prova = re.search(r'(<a class="btn btn-primario pulsante" href="#demo">[^<]*<svg.*?</svg></a>)', s, re.S).group(1)
+    s = sostituisci(s, r'(<h2 id="h-cierre">[^<]*</h2>\n    <p>[^<]*</p>\n)',
+                    lambda m: m.group(1) + '    <p class="cierre-azione">%s</p>\n' % prova.replace("btn btn-primario pulsante", "btn btn-primario"))
     return s
 
 

@@ -79,7 +79,7 @@ for _l in ("it", "es", "en"):
 
 
 def riordino_casi(vecchio_html, testo):
-    """Eccezione PROPOSTA dal revisore il 15/12/2026 (accessibilità), da confermare dall'assistente: in «Cosa devi tenere in regola?» ogni etichetta
+    """Eccezione approvata dall'assistente il 15/12/2026 (proposta dal revisore, accessibilità): in «Cosa devi tenere in regola?» ogni etichetta
     del caso (prima: le 4 linguette in fila) sta ora subito prima del suo blocco. Stesse parole, altro ordine.
     Restituisce (prima, dopo) calcolati dalla pagina di prima: etichette L0..L3 e blocchi P0..P3 (ognuno inizia col suo h3)."""
     import re
@@ -96,7 +96,7 @@ def riordino_casi(vecchio_html, testo):
         return None
     j = i + len(" ".join(etichette)) + 1
     pos = [testo.find(t, j) for t in titoli]
-    if min(pos) < 0:
+    if min(pos) < 0 or pos != sorted(pos) or pos[0] != j:
         return None
     # fine dell'ultimo blocco: inizio del titolo della sezione dopo (privacy)
     dopo_sez = re.search(r'id="h-priv">([^<]*)<', vecchio_html)
@@ -107,6 +107,20 @@ def riordino_casi(vecchio_html, testo):
     prima = testo[i:fine].strip()
     dopo = " ".join(e + " " + b for e, b in zip(etichette, blocchi))
     return prima, dopo
+
+
+def invito_finale(vecchio_html, testo):
+    """Eccezione approvata dall'assistente il 15/12/2026 (§16): nell'invito finale, dopo la sua frase, il pulsante verde
+    della prima schermata ripetuto («Provala qui, senza installare» / «Pruébala aquí, sin instalar» / «Try it here,
+    no install»). Calcolata dalla pagina di prima: frase dell'invito + testo del pulsante della prima schermata."""
+    import re
+    frase = re.search(r'<h2 id="h-cierre">[^<]*</h2>\s*<p>([^<]*)</p>', vecchio_html)
+    bott = re.search(r'class="btn btn-primario pulsante" href="#demo">([^<]*)<', vecchio_html)
+    if not frase or not bott:
+        return None
+    f = " ".join(estrai("<body><p>%s</p></body>" % frase.group(1))[0].split())
+    b = " ".join(estrai("<body><p>%s</p></body>" % bott.group(1))[0].split())
+    return f, f + " " + b
 
 
 class Estrattore(HTMLParser):
@@ -191,7 +205,8 @@ def confronta(nome, prima, dopo, uscita):
 
 def main():
     if "--eccezioni" in sys.argv:
-        print("it/es/en index.html · 15/12/2026 · revisore, DA CONFERMARE dall'assistente: «Cosa devi tenere in regola?», "
+        print("it/es/en index.html · 15/12/2026 · assistente: invito finale, il pulsante verde della prima schermata ripetuto (§16)")
+        print("it/es/en index.html · 15/12/2026 · assistente (proposta del revisore): «Cosa devi tenere in regola?», "
               "ogni etichetta del caso subito prima del suo blocco (stesse parole, altro ordine; calcolato dalla pagina di prima)")
         for ecc in ECCEZIONI:
             p, a, b, data, chi, motivo = ecc[:6]
@@ -211,6 +226,11 @@ def main():
             r = riordino_casi(vecchio, tv)
             if r is None or tv.count(r[0]) != 1:
                 uscita.append("%s  [eccezione «riordino dei casi» non applicabile]" % p)
+            else:
+                tv = tv.replace(r[0], r[1])
+            r = invito_finale(vecchio, tv)
+            if r is None or tv.count(r[0]) != 1:
+                uscita.append("%s  [eccezione «pulsante dell'invito finale» non applicabile]" % p)
             else:
                 tv = tv.replace(r[0], r[1])
         av = "\n".join(av)

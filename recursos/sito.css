@@ -96,19 +96,32 @@ section{padding:var(--sez) 0}
 .lingue a:hover{color:var(--blu);background:var(--azzurro)}
 .lingue a[aria-current="page"]{color:var(--blu);font-weight:700;text-decoration:underline;text-decoration-color:var(--verde);text-decoration-thickness:2px;text-underline-offset:6px}
 .barra .btn{display:none;min-height:44px;padding:0 18px;font-size:.9375rem;white-space:nowrap}
-.menu-movil{flex:none}
-.menu-movil summary{display:grid;place-items:center;width:48px;height:48px;margin-right:-6px;border-radius:10px;color:var(--blu)}
-.menu-movil summary:hover{background:var(--azzurro)}
-.menu-movil summary svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
-.menu-movil .x{display:none}
-.menu-movil[open] .x{display:block}
-.menu-movil[open] .tre{display:none}
-.menu-movil nav{display:none}
-.menu-movil[open] nav{position:fixed;left:0;right:0;top:var(--barra);display:grid;align-content:start;padding:8px var(--lato) 24px;background:var(--bianco);border-bottom:1px solid var(--bordo);box-shadow:0 24px 32px -24px rgba(23,43,77,.25);max-height:calc(100vh - var(--barra));max-height:calc(100dvh - var(--barra));overflow-y:auto;overscroll-behavior:contain}
-.menu-movil nav a{display:flex;align-items:center;min-height:52px;font:500 1.0625rem/1.2 var(--font);color:var(--blu);text-decoration:none;border-bottom:1px solid var(--bordo)}
-.menu-movil nav a:hover{color:var(--blu-hover);background:var(--azzurro)}
-/* Telefono: le lingue restano sempre nell'header (niente :has() né posizioni fisse); i pulsanti dell'header
-   compaiono dal tablet: sul telefono «Provala qui» è il primo pulsante della pagina. */
+/* Menu a tre righe (telefono e tablet): il pulsante lo accende landing.js aggiungendo .aperto all'header.
+   Aperto, l'header si allunga nel flusso: voci, poi lingue e pulsanti (niente posizioni fisse).
+   Senza JavaScript il pulsante resta nascosto e le lingue restano nell'header. */
+.menu-btn{order:2;flex:none;display:grid;place-items:center;width:48px;height:48px;margin-right:-6px;padding:0;border:0;border-radius:10px;background:none;color:var(--blu);cursor:pointer}
+.menu-btn:hover{background:var(--azzurro)}
+.menu-btn svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.menu-btn .x{display:none}
+.aperto .menu-btn .x{display:block}
+.aperto .menu-btn .tre{display:none}
+.menu-voci{display:none}
+.barra.aperto{max-height:100vh;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain;box-shadow:0 24px 32px -24px rgba(23,43,77,.25)}
+.barra.aperto .env{flex-wrap:wrap;height:auto;min-height:var(--barra);padding-bottom:24px}
+.barra.aperto .marca{order:1;min-height:var(--barra)}
+.aperto .menu-voci{order:3;flex:0 0 100%;display:grid;border-top:1px solid var(--bordo)}
+.menu-voci a{display:flex;align-items:center;min-height:52px;font:500 1.0625rem/1.2 var(--font);color:var(--blu);text-decoration:none;border-bottom:1px solid var(--bordo)}
+.menu-voci a:hover{color:var(--blu-hover);background:var(--azzurro)}
+/* telefono: lingue e pulsanti solo nel menu aperto */
+@media (max-width:767px){
+  .js .barra .lingue{display:none}
+  .js .barra.aperto .lingue{order:4;flex:0 0 100%;display:flex;gap:8px;padding:16px 0 8px}
+  .barra.aperto .lingue a{min-width:56px;border:1px solid var(--bordo)}
+  .barra.aperto .btn{display:flex;flex:0 0 100%;min-height:48px;margin-top:8px}
+  .barra.aperto .btn-ir-demo{order:5}
+  .barra.aperto .btn-pronto{order:6}
+}
+@media (min-width:768px){.barra.aperto .lingue,.barra.aperto .btn{order:1}.barra.aperto .marca{margin-right:auto}}
 
 /* ---------- prima schermata ---------- */
 .hero{padding:32px 0 48px;background:var(--azzurro)}
@@ -209,8 +222,8 @@ h1 br{display:none}
 .sch-panel:focus-visible{outline:3px solid var(--blu);outline-offset:3px}
 .sch-tit{order:2;margin:24px 0 16px;font-size:1.375rem}
 .sch-corpo{display:contents}
-.mini-tel{order:1;display:grid;place-items:center;padding:20px 20px 0;margin:-24px -24px 0;background:var(--azzurro);border-radius:var(--raggio) var(--raggio) 0 0;border-bottom:1px solid var(--bordo);overflow:hidden;height:300px}
-.mini-tel img{width:200px;align-self:start;aspect-ratio:393/852;object-fit:cover;object-position:top;border-radius:18px 18px 0 0;border:6px solid var(--bianco);border-bottom:0;box-shadow:var(--ombra)}
+.mini-tel{order:1;display:grid;place-items:center;padding:24px;margin:-24px -24px 0;background:var(--azzurro);border-radius:var(--raggio) var(--raggio) 0 0;border-bottom:1px solid var(--bordo)}
+.mini-tel img{width:min(200px,70%);aspect-ratio:393/852;object-fit:cover;object-position:top;border-radius:18px;border:6px solid var(--bianco);box-shadow:var(--ombra)}
 .sch-corpo>div:last-child{order:3;display:flex;flex-direction:column;flex:1}
 .sch-icone{display:grid;gap:12px;margin-bottom:24px}
 .sch-icone li{display:flex;align-items:center;gap:12px;color:var(--grigio);font-size:1rem;line-height:1.35}
@@ -346,6 +359,8 @@ details[id]{scroll-margin-top:calc(var(--barra) + 16px)}
 .cierre .env{max-width:880px}
 .cierre h2{max-width:20ch;margin:0 auto 16px}
 .cierre p{color:var(--grigio);margin:0 auto 32px;font-size:1.125rem;max-width:34em}
+.cierre-azione{margin:0 auto 24px}
+.cierre-azione .btn{min-height:52px;font-size:1.0625rem}
 .tiendas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 .tienda{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:8px 22px 8px 16px;border:2px solid var(--blu);border-radius:14px;background:var(--bianco);color:var(--blu);text-decoration:none;text-align:left}
 .tienda:hover{background:var(--azzurro)}
@@ -439,7 +454,7 @@ details[id]{scroll-margin-top:calc(var(--barra) + 16px)}
 @media (min-width:1280px){
   .voci{display:flex;gap:28px;margin:0 auto;padding:0 24px}
   .marca{margin-right:0}
-  .menu-movil{display:none}
+  .menu-btn,.menu-voci,.aperto .menu-voci{display:none}
 }
 @media (min-width:1280px){
   .hero .env{grid-template-columns:minmax(0,1fr) 480px}
