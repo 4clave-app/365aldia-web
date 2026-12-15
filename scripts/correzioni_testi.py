@@ -269,6 +269,26 @@ for l, eti, v, n in [
     r(l, eti + v, eti + n, "A2", chi="Stefano 15/12",
       html=("<p><b>%s</b>%s</p>" % (eti, v), "<p><b>%s</b>%s</p>" % (eti, n)))
 
+# ---- EMAIL: l'indirizzo di supporto non più in chiaro (contro i robot che raccolgono indirizzi email; forma decisa il
+#      15/12/2026, opzione 1 di NOTE_DEPLOY del modulo di contatto): «soporte [arroba] 365aldia.com» (it «[chiocciola]»,
+#      en «[at]»), senza mailto, più il link al modulo di contatto /xx/#contacto. Pagine legali: NON qui (dopo il giro
+#      dei testi legali; le spagnole le genera web/construir.py del repository dell'app).
+_EMAIL = '<a href="mailto:soporte@365aldia.com">soporte@365aldia.com</a>'
+_AT = {"it": "[chiocciola]", "es": "[arroba]", "en": "[at]"}
+_SCRIVI = {"it": "Scrivici", "es": "Escríbenos", "en": "Write to us"}
+
+
+def _partito(l):
+    return 'soporte<span class="at"> %s </span>365aldia.com' % _AT[l]
+
+
+for l in ("it", "es", "en"):
+    r("%s/curso/index.html" % l, "soporte@365aldia.com", "soporte %s 365aldia.com %s" % (_AT[l], _SCRIVI[l]), "EMAIL",
+      html=("      " + _EMAIL, '      <span>%s</span>\n      <a href="/%s/#contacto">%s</a>' % (_partito(l), l, _SCRIVI[l])))
+for pag in ("descargar/index.html", "demo/index.html"):
+    r(pag, "soporte@365aldia.com", "soporte [arroba] 365aldia.com · Escríbenos", "EMAIL",
+      html=(" · " + _EMAIL + "\n</footer>", ' · %s · <a href="/es/#contacto">Escríbenos</a>\n</footer>' % _partito("es")))
+
 CORREZIONI = _R
 
 
