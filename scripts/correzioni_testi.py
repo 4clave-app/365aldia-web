@@ -11,3 +11,16 @@ Esempio (finto, NON attivo):
 
 CORREZIONI = [
 ]
+
+
+def controlla():
+    """Ogni riga: 6 campi di testo non vuoti (salvo il motivo), lingua it/es/en. Se no, si ferma."""
+    import sys
+    for i, r in enumerate(CORREZIONI, 1):
+        if not isinstance(r, tuple) or len(r) != 6 or not all(isinstance(x, str) for x in r):
+            sys.exit("correzioni_testi.py, riga %d: servono 6 campi di testo" % i)
+        if r[0] not in ("it", "es", "en"):
+            sys.exit("correzioni_testi.py, riga %d: lingua «%s» (deve essere it, es o en)" % (i, r[0]))
+        if not r[1].strip() or not r[2].strip() or not r[3].strip() or not r[4].strip():
+            sys.exit("correzioni_testi.py, riga %d: frase vecchia, frase nuova, data e chi non possono essere vuoti" % i)
+    return CORREZIONI

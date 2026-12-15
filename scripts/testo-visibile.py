@@ -206,7 +206,8 @@ def confronta(nome, prima, dopo, uscita):
 def main():
     if "--eccezioni" in sys.argv:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-        from correzioni_testi import CORREZIONI
+        from correzioni_testi import controlla
+        CORREZIONI = controlla()
         for l, vecchia, nuova, data, chi, motivo in CORREZIONI:
             print("%s/index.html · %s · %s: correzione del testo (%s)\n    - %s\n    + %s" % (l, data, chi, motivo, vecchia, nuova))
         print("it/es/en index.html · 15/12/2026 · assistente: invito finale, il pulsante verde della prima schermata ripetuto (§16)")
@@ -240,7 +241,8 @@ def main():
         lingua = p.split("/")[0]
         if p in ("it/index.html", "es/index.html", "en/index.html"):
             sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-            from correzioni_testi import CORREZIONI
+            from correzioni_testi import controlla
+            CORREZIONI = controlla()
             for l, vecchia, nuova, data, chi, motivo in CORREZIONI:
                 if l != lingua:
                     continue

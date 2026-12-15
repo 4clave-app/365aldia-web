@@ -162,7 +162,8 @@ def correggi_testi(s, lingua):
     Nell'HTML gli apostrofi sono &#x27; e la & è &amp;: si prova la frase così com'è e poi in quella forma."""
     import html as h
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    from correzioni_testi import CORREZIONI
+    from correzioni_testi import controlla
+    CORREZIONI = controlla()
     forma = lambda t: h.escape(t, quote=False).replace("'", "&#x27;")
     for l, vecchia, nuova, data, chi, motivo in CORREZIONI:
         if l != lingua:
@@ -184,8 +185,9 @@ def main():
         percorso = "%s/index.html" % lingua
         orig = subprocess.run(["git", "-C", RADICE, "show", "%s:%s" % (BASE, percorso)],
                               capture_output=True, check=True).stdout.decode("utf-8")
+        nuovo = correggi_testi(trasforma(orig, lingua), lingua)  # prima tutto il lavoro, poi la scrittura
         with open(os.path.join(RADICE, percorso), "w", encoding="utf-8") as f:
-            f.write(correggi_testi(trasforma(orig, lingua), lingua))
+            f.write(nuovo)
         print("scritto", percorso)
 
 

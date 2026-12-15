@@ -120,9 +120,15 @@
     b.hidden = false;
     b.addEventListener('click', function () { apri(b.getAttribute('aria-expanded') !== 'true'); });
     barra.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { apri(false); }); });
-    barra.addEventListener('keydown', function (ev) {
+    doc.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape' && barra.classList.contains('aperto')) { apri(false); b.focus(); }
     });
+    // finestra allargata oltre il menu a tre righe (es. tablet girato): il pannello si chiude
+    if (window.matchMedia) {
+      var largo = window.matchMedia('(min-width: 1280px)');
+      var seLargo = function () { if (largo.matches) apri(false); };
+      if (largo.addEventListener) largo.addEventListener('change', seLargo); else if (largo.addListener) largo.addListener(seLargo);
+    }
   });
 
   // 5. Demo vera: parte da sola DOPO il primo disegno (load + momento libero). Prima si vede il segnaposto
