@@ -41,6 +41,7 @@ ICO = {
     "casa": '<path d="M3.5 11L12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/>',
     "nuvola": '<path d="M7 18.5h10a4 4 0 00.6-7.95A5.5 5.5 0 006.9 9.3 4.6 4.6 0 007 18.5z"/>',
     "scudo": '<path d="M12 3l7.5 3v5.5c0 4.5-3.2 8.2-7.5 9.5-4.3-1.3-7.5-5-7.5-9.5V6z"/><path d="M9 12l2 2 4-4"/>',
+    "ripeti": '<path d="M20 11a8 8 0 10-2.3 5.7"/><path d="M20 4.5V11h-6.5"/>',
     "tre": '<path d="M4 7h16M4 12h16M4 17h16"/>',
     "x": '<path d="M6 6l12 12M18 6L6 18"/>',
 }
@@ -106,6 +107,8 @@ def trasforma(s, lingua):
                   '<div class="cabeza cabeza-ico"><h2 id="h-cambio">%s</h2><span class="ico-sez" aria-hidden="true">%s</span></div>\n'
                   '    <ol class="passi">%s</ol>' % (m.group(1), svg(ICO["campana"], "c"), passi))
     s = sostituisci(s, r'<section id="cambio" class="av"', '<section id="cambio" class="av alterna"')
+    for cls, ico in [("av-ok", "calendario"), ("av-am", "calendario"), ("av-oggi", "avvisi"), ("av-ro", "ripeti")]:
+        s = sostituisci(s, r'(<li class="av-tappa %s">)' % cls, r'\1<span class="av-ico" aria-hidden="true">%s</span>' % svg(ICO[ico]).replace("\\", "\\\\"))
 
     # ---- in più: tre card sempre visibili; le linguette diventano salti alle card (solo telefono e tablet)
     def salti(mm):
@@ -120,12 +123,14 @@ def trasforma(s, lingua):
 
     def casi(mm):
         bott = re.findall(r'<button[^>]*id="(tab-\d)"[^>]*>([^<]*)</button>', mm.group(2))
-        eti = "".join('<p class="caso" id="%s"><span class="ico-caso" aria-hidden="true">%s</span>%s</p>'
-                      % (i, svg(ICO[icone_casi[k]]), t) for k, (i, t) in enumerate(bott))
-        return '\n    </div>\n    <div class="casi" role="group" aria-label="%s">%s' % (mm.group(1), eti)
+        casi.etichette = ['<p class="caso" id="%s"><span class="ico-caso" aria-hidden="true">%s</span>%s</p>'
+                          % (i, svg(ICO[icone_casi[k]]), t) for k, (i, t) in enumerate(bott)]
+        return '\n    </div>\n    <div class="casi" role="group" aria-label="%s">' % mm.group(1)
     s = sostituisci(s, r'<div class="env chi">\n    <div>', '<div class="env">\n    <div class="chi-cabeza">')
     s = sostituisci(s, r'\n      <div class="scegli" role="tablist" aria-label="([^"]*)" hidden>(.*?)</div>\n    </div>\n    <div>', casi)
     s = sostituisci(s, r'(<div class="panel" id="panel-\d") role="tabpanel"', r'\1 role="group"', n=4)
+    for k in range(4):  # ogni etichetta subito prima del suo blocco (revisore 15/12/2026, da confermare: stesso testo, altro ordine)
+        s = sostituisci(s, r'(\n    )(<div class="panel" id="panel-%d")' % k, lambda m, k=k: m.group(1) + casi.etichette[k] + m.group(1) + m.group(2))
     s = sostituisci(s, r'<section id="para-quien"', '<section id="para-quien" class="alterna"')
 
     # ---- privacy: icone lineari nei tre nodi

@@ -78,6 +78,37 @@ for _l in ("it", "es", "en"):
     ]
 
 
+def riordino_casi(vecchio_html, testo):
+    """Eccezione PROPOSTA dal revisore il 15/12/2026 (accessibilità), da confermare dall'assistente: in «Cosa devi tenere in regola?» ogni etichetta
+    del caso (prima: le 4 linguette in fila) sta ora subito prima del suo blocco. Stesse parole, altro ordine.
+    Restituisce (prima, dopo) calcolati dalla pagina di prima: etichette L0..L3 e blocchi P0..P3 (ognuno inizia col suo h3)."""
+    import re
+    sez = re.search(r'<section id="para-quien".*?</section>', vecchio_html, re.S)
+    if not sez:
+        return None
+    etichette = [" ".join(estrai("<body>%s</body>" % x)[0].split()) for x in re.findall(r'role="tab"[^>]*>([^<]*)</button>', sez.group(0))]
+    titoli = [" ".join(estrai("<body>%s</body>" % x)[0].split()) for x in re.findall(r"<h3>(.*?)</h3>", sez.group(0), re.S)]
+    if len(etichette) != 4 or len(titoli) != 4:
+        return None
+    inizio = " ".join(etichette) + " " + titoli[0]
+    i = testo.find(inizio)
+    if i < 0:
+        return None
+    j = i + len(" ".join(etichette)) + 1
+    pos = [testo.find(t, j) for t in titoli]
+    if min(pos) < 0:
+        return None
+    # fine dell'ultimo blocco: inizio del titolo della sezione dopo (privacy)
+    dopo_sez = re.search(r'id="h-priv">([^<]*)<', vecchio_html)
+    fine = testo.find(" ".join(dopo_sez.group(1).split()), pos[3]) if dopo_sez else -1
+    if fine < 0:
+        return None
+    blocchi = [testo[pos[k]:(pos[k + 1] if k < 3 else fine)].strip() for k in range(4)]
+    prima = testo[i:fine].strip()
+    dopo = " ".join(e + " " + b for e, b in zip(etichette, blocchi))
+    return prima, dopo
+
+
 class Estrattore(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -160,6 +191,8 @@ def confronta(nome, prima, dopo, uscita):
 
 def main():
     if "--eccezioni" in sys.argv:
+        print("it/es/en index.html · 15/12/2026 · revisore, DA CONFERMARE dall'assistente: «Cosa devi tenere in regola?», "
+              "ogni etichetta del caso subito prima del suo blocco (stesse parole, altro ordine; calcolato dalla pagina di prima)")
         for ecc in ECCEZIONI:
             p, a, b, data, chi, motivo = ecc[:6]
             print("%s · %s · %s: %s\n    - %s\n    + %s" % (p, data, chi, motivo, a.replace("\n", " | "), b.replace("\n", " | ") or "(niente)"))
@@ -174,6 +207,12 @@ def main():
             nuovo = f.read()
         tv, av = estrai(vecchio)
         tn, an = estrai(nuovo)
+        if p in ("it/index.html", "es/index.html", "en/index.html"):
+            r = riordino_casi(vecchio, tv)
+            if r is None or tv.count(r[0]) != 1:
+                uscita.append("%s  [eccezione «riordino dei casi» non applicabile]" % p)
+            else:
+                tv = tv.replace(r[0], r[1])
         av = "\n".join(av)
         for ecc in ECCEZIONI:
             pag, a, b = ecc[:3]
