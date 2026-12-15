@@ -4,6 +4,15 @@
  * scripts/demo/catture-sito.mjs al commit e453b19e (ramo demo-nomi-it-en). Unica differenza: prima di ogni cattura
  * il selettore della lingua della demo (nav#demo-idioma, le bolle ES/EN/IT, fixed a metà del bordo destro) viene nascosto con
  * style.display="none" SOLO nella pagina catturata; il codice della demo non cambia. Poi webp.mjs fa i .webp.
+ * Come sono state fatte le catture del 15/12/2026 (uguali a quelle di a7bca01, al pixel, salvo le bolle): sull'iMac
+ * (macOS 14), Playwright 1.49.1 (Apache 2.0, installato in una cartella temporanea, mai nel repository) col WebKit
+ * webkit-2104 della cache, SENZA_CSP=1:
+ *   SENZA_CSP=1 node strumenti/catture-demo/catture-sito.mjs --playwright <cartella con playwright@1.49.1> demo/app --catture <cartella>
+ *   node strumenti/catture-demo/webp.mjs <cartella> .          (qualità 0.8, come i file di a7bca01)
+ *   node strumenti/catture-demo/confronto.mjs <vecchie> <nuove> <uscita> recursos/img/...   (prima | dopo | differenze)
+ * Un WebKit più nuovo (macOS 26, webkit-2405) sposta di 1 pixel alcune righe di testo: non usarlo per queste catture.
+ * Orologio (solo Date, spostato e non fermo) all'ora delle catture di a7bca01, 14/12/2026 22:45 a Panamá (DATA_CATTURE per cambiarla):
+ * la demo calcola le scadenze da «oggi», e con l'ora vera i mesi mostrati cambierebbero.
  *
  * Le catture della demo per le pagine del sito (365aldia.com/es/, /it/, /en/), in WebKit come l'iPhone, browser scuro
  * (la demo resta chiara), 393×852 punti a 2x: 786×1704 pixel. Stessi passi delle prove (prova-mapa.mjs,
@@ -47,7 +56,7 @@ const VIETATE_IT_EN = /Fonda de Mari|Frío Express|Pérez|Ríos|Casco Viejo|Albr
 const browser = await pw.webkit.launch();
 let fallo = 0;
 for (const idioma of (process.env.IDIOMI ?? 'es,it,en').split(',')) {
-  const ctx = await browser.newContext({ viewport: { width: 393, height: 852 }, colorScheme: 'dark', deviceScaleFactor: 2, hasTouch: true, isMobile: true,
+  const ctx = await browser.newContext({ viewport: { width: 393, height: 852 }, colorScheme: 'dark', deviceScaleFactor: 2, hasTouch: true, isMobile: true, timezoneId: 'America/Panama',
  });
   await ctx.route('**/*', (route) => {
     const u = new URL(route.request().url());
@@ -66,6 +75,16 @@ for (const idioma of (process.env.IDIOMI ?? 'es,it,en').split(',')) {
   const dir = join(catture, idioma);
   mkdirSync(dir, { recursive: true });
   const p = await ctx.newPage();
+  // Date spostata (non ferma: le animazioni e la mappa devono andare avanti come sempre)
+  const spostamento = new Date(process.env.DATA_CATTURE ?? '2026-12-14T22:45:00-05:00').getTime() - Date.now();
+  await p.addInitScript((off) => {
+    const D = Date;
+    class DataCatture extends D {
+      constructor(...a) { if (a.length) super(...a); else super(D.now() + off); }
+      static now() { return D.now() + off; }
+    }
+    globalThis.Date = DataCatture;
+  }, spostamento);
   const errori = [];
   p.on('pageerror', (e) => errori.push(e.message));
   const testo = () => p.evaluate(() => document.body.innerText);
