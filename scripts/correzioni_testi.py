@@ -122,6 +122,12 @@ for l, pronto, prova in [("it", "Presto disponibile", "Provalo nella demo"), ("e
 for l, v, n in [("it", "Funziona senza internet", "Avvisi anche senza internet"), ("es", "Funciona sin internet", "Avisos también sin internet"),
                 ("en", "Works offline", "Reminders work offline")]:
     r(l, "iPhone " + v, "iPhone " + n, "M1", html=("</svg>%s</span></p>" % v, "</svg>%s</span></p>" % n))
+# M1 anche nella sezione Privacy (decisione dell'assistente 15/12)
+for l, prima, v, n in [("it", "Niente pubblicità né cookie", "Funziona senza internet", "Avvisi anche senza internet"),
+                       ("es", "Sin publicidad ni cookies", "Funciona sin internet", "Avisos también sin internet"),
+                       ("en", "No ads, no cookies", "Works offline", "Reminders work offline")]:
+    r(l, prima + " " + v, prima + " " + n, "M1 (Privacy)",
+      html=("<li>%s</li><li>%s</li></ul>" % (prima, v), "<li>%s</li><li>%s</li></ul>" % (prima, n)))
 r("it", "No. L'app funziona senza internet. Gli avvisi arrivano lo stesso sul telefono.",
   "Per l'uso di tutti i giorni no: vedi e aggiungi le scadenze senza internet e gli avvisi arrivano lo stesso. "
   "Per entrare la prima volta, condividere e fare la copia su Google Drive sì.", "M1")
