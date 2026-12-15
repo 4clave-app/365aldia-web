@@ -57,6 +57,13 @@ _PASSO2 = {"it": "Ti avvisiamo alle 8 del mattino.", "es": "Te avisamos a las 8 
 _PASSO3 = {"it": "30 giorni prima, 7 giorni prima e il giorno stesso", "es": "30 días antes, 7 días antes y el mismo día",
            "en": "30 days before, 7 days before and on the day"}
 
+# Pagine tolte con approvazione: (pagina, data, chi, motivo)
+PAGINE_TOLTE_ELENCO = [
+    ("%s/prova-c/index.html" % _l, "15/12/2026", "assistente", "bozze di stile del 14/12, superate dal restyling")
+    for _l in ("it", "es", "en")
+]
+PAGINE_TOLTE = {x[0] for x in PAGINE_TOLTE_ELENCO}
+
 ECCEZIONI = []
 for _l in ("it", "es", "en"):
     _p = "%s/index.html" % _l
@@ -206,6 +213,8 @@ def confronta(nome, prima, dopo, uscita):
 
 def main():
     if "--eccezioni" in sys.argv:
+        for pag, data, chi, motivo in PAGINE_TOLTE_ELENCO:
+            print("%s · %s · %s: pagina tolta (%s)" % (pag, data, chi, motivo))
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import correzioni_testi
         for c in correzioni_testi.controlla():
@@ -289,6 +298,8 @@ def main():
         confronta(p + " (attributi)", av, an, uscita)
     r = subprocess.run(["git", "-C", RADICE, "ls-tree", "-r", "--name-only", commit], capture_output=True, text=True)
     for p in r.stdout.split():
+        if p in PAGINE_TOLTE:
+            continue
         if p.endswith(".html") and not any(p.startswith(x) for x in ESCLUSE) and not os.path.exists(os.path.join(RADICE, p)):
             uscita.append("%s  [pagina sparita]" % p)
     if uscita:
