@@ -1,6 +1,20 @@
-Qui va la build web della app (ramo demo-web del repository 365AlDia, M): il risultato di
-`npx expo export --platform web` con base /demo/app/ (index.html + _expo/ + assets/).
-La pagina /demo/ la mostra in una cornice di telefono e le passa la lingua come ?idioma=es|it|en.
-Requisiti per la build: dati SOLO inventati (La Fonda de Mari, Frío Express), nessun server, nessuna chiave,
-nessuna richiesta fuori da 365aldia.com (la pagina ha CSP connect-src/frame-src 'self'); <meta name="robots"
-content="noindex"> anche in app/index.html. Questo file non va pubblicato con la build: si toglie quando arriva.
+Demo web di 365AlDia (ramo demo-web)
+Commit: e453b19e
+Data della build: 14/12/2026 22:34
+Peso: cartella 11992 KB; JavaScript 8664695 byte, 2309045 byte compressi (gzip), tutti i pezzi insieme.
+Il primo caricamento scarica solo i pezzi della schermata aperta; maplibre-gl (Mapa) solo quando si apre la Mapa.
+
+Questa cartella va pubblicata in 365aldia.com/demo/app/ (base URL /demo/app/: gli indirizzi dei file partono da li).
+Lingua: ?idioma=es|it|en nell'indirizzo; senza, quella del browser. Dati inventati, in memoria: si azzerano ricaricando.
+Nessun server, nessuna chiave: controllo del bundle (scripts/controlla-bundle-demo.sh) VERDE su questa build.
+La pagina ha la sua CSP (index.html): connect-src solo la stessa origine e https://tiles.openfreemap.org.
+
+Aprirla in locale (serve una cartella che simuli /demo/app/):
+  mkdir -p /tmp/sito/demo && cp -R <questa cartella> /tmp/sito/demo/app
+  cd /tmp/sito && python3 -m http.server 8080
+  poi nel browser: http://localhost:8080/demo/app/?idioma=es
+(oppure: npx serve /tmp/sito, poi la stessa pagina sulla porta che dice serve)
+In locale i video del «?» non partono: vengono da 365aldia.com (stessa origine solo sul sito).
+
+Per chi unirà demo-web in main: DECISIONS.md ha due righe del 14/12/2026 per la stessa decisione «PH Torre Ejemplo»
+(quella di L dal ramo esempio-ph-0130 e quella di demo-web): all'unione tenerne una sola.
