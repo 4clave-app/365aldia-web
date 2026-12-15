@@ -63,6 +63,9 @@ def trasforma(s, lingua):
     # ---- via lo sprite SVG (timbro e filtri dell'illustrazione decorativa, approvato 15/12/2026)
     s = sostituisci(s, r'<svg class="sprite".*?</defs>\n</svg>\n', "")
 
+    # ---- la pagina es usava un altro nome di classe per le lingue: lo stesso nelle tre lingue
+    s = s.replace('<nav class="idiomas"', '<nav class="lingue"')
+
     # ---- header: Presto disponibile secondario + Demo verde (approvato), menu a tre righe
     s = sostituisci(s, r'(</nav>\n    )<a class="btn btn-primario" href="#descargar">([^<]*)</a>',
                     r'\1<a class="btn btn-secundario btn-pronto" href="#descargar">\2</a>'

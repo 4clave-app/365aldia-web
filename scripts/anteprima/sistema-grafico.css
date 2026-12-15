@@ -6,8 +6,8 @@
 .sg-palette code{font-size:.875rem;color:var(--blu)}
 .sg-palette small{color:var(--grigio);font-size:.8125rem;line-height:1.4}
 .sg-c{height:64px;border-radius:8px;border:1px solid var(--bordo);margin-bottom:6px}
-.c-blu{background:#193C8E}.c-verde{background:#418957}.c-verde-azione{background:#3B8051}.c-verde-hover{background:#2F6B42}
-.c-verde-testo{background:#367A4C}.c-bianco{background:#fff}.c-azzurro{background:#F2F6FC}.c-verdino{background:#F0F6F1}
+.c-blu{background:var(--blu)}.c-blu-hover{background:var(--blu-hover)}.c-verde{background:var(--verde)}.c-verde-azione{background:var(--verde-azione)}.c-verde-hover{background:var(--verde-azione-hover)}
+.c-bianco{background:#fff}.c-azzurro{background:#F2F6FC}.c-verdino{background:var(--verdino)}
 .c-bordo{background:#E5EAF1}.c-grigio{background:#596579}.c-testo{background:#172B4D}
 .sg-tipo{display:grid;gap:8px}
 .sg-tipo h1{max-width:none}
