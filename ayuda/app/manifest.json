@@ -2,60 +2,6 @@
   "formato": 1,
   "generado": "2026-12-23",
   "base": "https://365aldia.com/ayuda/app/",
-  "capitulos": [
-    {
-      "n": 1,
-      "id": "c-presentacion",
-      "titulo": {
-        "es": "Presentación",
-        "it": "Presentazione",
-        "en": "Introduction"
-      }
-    }
-  ],
-  "videos": [
-    {
-      "id": "presentacion",
-      "n": 1,
-      "capitulo": 1,
-      "titulo": {
-        "es": "365AlDia en pocos minutos",
-        "it": "365AlDia in pochi minuti",
-        "en": "365AlDia in a few minutes"
-      },
-      "estado": "disponible",
-      "duracion": 244,
-      "fuentes": {
-        "es": {
-          "video": "v/presentacion.es.9925082c.mp4",
-          "bytes": 9027052,
-          "sha256": "9925082c184813bbf9476fb3d7db2a7920e81738446d3f127c79c519cabbe35e"
-        },
-        "it": {
-          "video": "v/presentacion.it.f515bfad.mp4",
-          "bytes": 9255594,
-          "sha256": "f515bfad67a9f1dbd7c2a9762a499926be339227875c95afa95e8869f3bd74fc"
-        },
-        "en": {
-          "video": "v/presentacion.en.a9937ba2.mp4",
-          "bytes": 9130512,
-          "sha256": "a9937ba28dc3729ef707c5b3144c559bc324ef1e4e9257b1c39dad776a02c6c1"
-        }
-      },
-      "subtitulos": {
-        "es": "v/presentacion.es.9925082c.es.vtt",
-        "it": "v/presentacion.it.f515bfad.it.vtt",
-        "en": "v/presentacion.en.a9937ba2.en.vtt"
-      },
-      "pantallas": [
-        "inicio",
-        "ajustes",
-        "cursoVideo"
-      ],
-      "modos": [
-        "empresa",
-        "hogar"
-      ]
-    }
-  ]
+  "capitulos": [],
+  "videos": []
 }
