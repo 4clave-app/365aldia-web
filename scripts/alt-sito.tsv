@@ -1,0 +1,14 @@
+# Testi alternativi delle card «Y además» (es/it/en), per scripts/metti-catture.sh alt.
+# Colonne separate da TAB: lingua, chiave, stato, testo (testo semplice: & e ' li converte lo script).
+# stato: DA_APPROVARE finché Stefano non dice sì; poi APPROVATO. Lo script mette nelle pagine SOLO gli APPROVATO
+# (con --anteprima anche i DA_APPROVARE, solo per le anteprime da mostrare a Stefano, mai da pubblicare).
+# Fonte: Documenti/sito-uscita/PIANO_IMMAGINI_SITO_3_LINGUE.md §4. Nomi: NOMI_ES_IT_EN_DA_APPROVARE.md (approvati il 23/12 18:34).
+es	notas	DA_APPROVARE	Inicio de La Fonda de Mari con el filtro Solo Notas: el contrato de alquiler y la garantía de la nevera.
+it	notas	DA_APPROVARE	Home della Trattoria da Maria con il filtro Solo Note: il contratto d'affitto e la garanzia del frigorifero.
+en	notas	DA_APPROVARE	Mary's Diner Home screen filtered to Notes: the fridge warranty and the lease.
+es	compartir	DA_APPROVARE	Compartir en La Fonda de Mari: Ana Ríos con los botones «Ver» y «Editar»; debajo, Carmen Díaz, Jorge Vega y Luis Pérez.
+it	compartir	DA_APPROVARE	Condividi nella Trattoria da Maria: Anna Rizzo con i pulsanti «Vedere» e «Modificare»; sotto, Carla Dini, Giorgio Valli e Luigi Rossi.
+en	compartir	DA_APPROVARE	Share in Mary's Diner: Anne Rivers with the «View» and «Edit» buttons; below, Carol Davis, George Vance and Lewis Parker.
+es	mapa	DA_APPROVARE	La pestaña Mapa de La Fonda de Mari: con el dedo sobre la carpeta «Revisiones», el mapa muestra sus vencimientos en rojo, naranja y verde, como el extintor de la cocina y el permiso sanitario.
+it	mapa	DA_APPROVARE	La scheda Mappa della Trattoria da Maria: col dito sulla cartella «Controlli», la mappa mostra le sue scadenze in rosso, arancio e verde, come l'estintore della cucina e il permesso sanitario.
+en	mapa	DA_APPROVARE	The Map tab of Mary's Diner: with a finger on the «Inspections» folder, the map shows its deadlines in red, orange and green, such as the kitchen fire extinguisher and the health permit.
