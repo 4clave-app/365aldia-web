@@ -1,6 +1,6 @@
 #!/bin/bash
 # Immagini dell'app sul sito 365aldia.com, es/it/en, dalle catture iPhone 6,9" dei negozi (0.1.35), in WebP.
-# Sull'iMac: sips (ritaglio, colori sRGB, misure), perl (alt, ANTEPRIMA.md), swift + Vision (lettura del testo).
+# Sull'iMac: swift (ritaglio esatto, scripts/ritaglia.swift), sips (colori sRGB, misure), perl (alt, ANTEPRIMA.md), swift + Vision (lettura del testo).
 # Sul MacBook (ssh macbook-365, SEMPRE dentro ~/365AlDia-test/fila.sh): Chrome headless per il WebP
 # (scripts/webp-catture.mjs) e per le anteprime delle pagine (scripts/anteprima-pagine.mjs). Sull'iMac niente browser.
 # Niente pubblicazione, niente push. Piano: ~/365AlDia/Documenti/sito-uscita/PIANO_IMMAGINI_SITO_3_LINGUE.md
@@ -149,7 +149,10 @@ cmd_immagini() {
   mkdir -p "$tmp/invio/png" "$tmp/webp"
   for v in $voci; do
     l="${v%%:*}"; c="$(echo "$v" | cut -d: -f2)"; n="${v##*:}"; src="$catture/catture_0135_$l/iphone/$c.png"
-    sips -c "$CROP_H" "$SRC_W" --cropOffset 0 0 "$src" --out "$tmp/taglio.png" >/dev/null
+    # via le ultime 6 righe, con scripts/ritaglia.swift: sips con --cropOffset 0 0 ritaglia AL CENTRO (3 righe sopra
+    # e 3 sotto) e con un offset che arriva al bordo non ritaglia affatto.
+    swift "$RADICE/scripts/ritaglia.swift" "$src" "$tmp/taglio.png" "$SRC_W" "$CROP_H" || errore "ritaglio non riuscito: $src"
+    [ "$(misura "$tmp/taglio.png")" = "${SRC_W}x${CROP_H}" ] || errore "ritaglio sbagliato: $src"
     sips -m "$SRGB" "$tmp/taglio.png" >/dev/null
     sips -z "$H2" "$W2" "$tmp/taglio.png" --out "$tmp/invio/png/${l}_$n.png" >/dev/null
     rm "$tmp/taglio.png"
