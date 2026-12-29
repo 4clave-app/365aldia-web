@@ -1,7 +1,7 @@
 Demo web di 365AlDia (ramo demo-web)
-Commit: e453b19e
-Data della build: 14/12/2026 22:34
-Peso: cartella 11992 KB; JavaScript 8664695 byte, 2309045 byte compressi (gzip), tutti i pezzi insieme.
+Commit: c05450bc
+Data della build: 29/12/2026 07:44
+Peso: cartella 11992 KB; JavaScript 8665457 byte, 2309566 byte compressi (gzip), tutti i pezzi insieme.
 Il primo caricamento scarica solo i pezzi della schermata aperta; maplibre-gl (Mapa) solo quando si apre la Mapa.
 
 Questa cartella va pubblicata in 365aldia.com/demo/app/ (base URL /demo/app/: gli indirizzi dei file partono da li).
