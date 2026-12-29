@@ -350,6 +350,7 @@ details[id]{scroll-margin-top:calc(var(--barra) + 16px)}
 .cnt-timbro::before{content:"✓"}
 .cnt-ricevuta-testo{margin-top:16px;color:var(--testo);overflow-wrap:anywhere}
 .cnt-ricevuta .btn{margin-top:16px}
+.cnt-email{margin-top:20px;padding-top:16px;border-top:1px solid var(--bordo);color:var(--grigio);font-size:.9375rem;overflow-wrap:anywhere}
 
 /* ---------- invito finale ---------- */
 .cierre{text-align:center}
